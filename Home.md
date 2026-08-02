@@ -32,7 +32,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | [Polling Loop Design](Polling-Loop-Design) | |
 | [Privacy and Redaction Mechanisms](Privacy-and-Redaction-Mechanisms) | |
 | [NVML GPU Sensor Polling](NVML-GPU-Sensor-Polling) | |
-| [NVML GPU Sensor Polling (2)](NVML-GPU-Sensor-Polling-(2)) | |
+| [NVML GPU Sensor Polling (Part 2)](NVML-GPU-Sensor-Polling-Part-2) | |
 
 ## All pages
 
@@ -45,7 +45,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - [Polling Loop Design](Polling-Loop-Design)
 - [Privacy and Redaction Mechanisms](Privacy-and-Redaction-Mechanisms)
 - [NVML GPU Sensor Polling](NVML-GPU-Sensor-Polling)
-- [NVML GPU Sensor Polling (2)](NVML-GPU-Sensor-Polling-(2))
+- [NVML GPU Sensor Polling (Part 2)](NVML-GPU-Sensor-Polling-Part-2)
 - [CPU Hardware Monitoring](CPU-Hardware-Monitoring)
 - [RAPL Energy Metrics](RAPL-Energy-Metrics)
 - [Session Labeling System](Session-Labeling-System)
@@ -62,7 +62,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - [Training Mixes & Grouping](Training-Mixes-and-Grouping)
 - [Compiling from Source](Compiling-from-Source)
 - [Execution Context & Permissions](Execution-Context-and-Permissions)
-- [Workstation Setup (RTX 5080)](Workstation-Setup-(RTX-5080))
+- [Workstation Setup RTX 5080](Workstation-Setup-RTX-5080)
 - [Troubleshooting Collection Issues](Troubleshooting-Collection-Issues)
 - [Customizing Polling Intervals](Customizing-Polling-Intervals)
 - [Adding New Games and Labels](Adding-New-Games-and-Labels)

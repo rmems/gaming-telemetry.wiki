@@ -1,6 +1,6 @@
 <!-- Cubic wiki source=rmems/gaming-telemetry export=rmems-gaming-telemetry-wiki-v1.md page=p-intro+siblings mirrored_by=Grok Build: Grok 4.5 (high) -->
 
-# Workstation Setup (RTX 5080)
+# Workstation Setup RTX 5080
 
 The Workstation Setup for the Gaming Telemetry project focuses on high-frequency data collection optimized for NVIDIA RTX 50-series GPUs (specifically the **RTX 5080**) and Linux-based systems. The system acts as a neuromorphic data collector, gathering GPU and CPU signals to map an artificial "nervous system" for Spiking Neural Network (SNN) training. It captures hardware metrics such as power spikes, clock speeds, and thermal throttle bitmasks while remaining game-agnostic.
 

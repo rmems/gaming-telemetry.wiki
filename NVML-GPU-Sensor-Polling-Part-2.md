@@ -1,6 +1,6 @@
 <!-- Cubic wiki source=rmems/gaming-telemetry export=rmems-gaming-telemetry-wiki-v1.md page=p-intro+siblings mirrored_by=Grok Build: Grok 4.5 (high) -->
 
-# NVML GPU Sensor Polling (2)
+# NVML GPU Sensor Polling (Part 2)
 
 ## Introduction
 

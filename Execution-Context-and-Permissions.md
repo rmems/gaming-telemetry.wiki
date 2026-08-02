@@ -111,7 +111,7 @@ Sources: [src/main.rs:232-240](https://github.com/rmems/gaming-telemetry/blob/ea
 
 The Gaming Telemetry system operates as a low-level hardware observer. Its execution context is defined by direct access to `/sys` and NVML, constrained by environment-based configuration, and protected by privacy-focused path redaction logic. The architecture ensures high-frequency data collection remains stable through asynchronous write management and explicit backpressure.
 
-### Workstation Setup (RTX 5080)
+### Workstation Setup RTX 5080
 
 <details>
 <summary>Relevant source files</summary>
