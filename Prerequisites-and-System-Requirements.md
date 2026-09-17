@@ -6,7 +6,7 @@ The Gaming Telemetry collector is a specialized tool designed for high-frequency
 
 This page outlines the specific software dependencies, hardware interfaces, and environmental configurations required to operate the collector successfully.
 
-Sources: [README.md:1-8](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L8), [src/main.rs:252-258](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L252-L258)
+Sources: [README.md:1-8](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L8), [src/main.rs:206-212](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L212)
 
 ## Software Dependencies
 
@@ -18,7 +18,7 @@ The project is built using the Rust programming language (2024 edition) and reli
 - **Async Runtime**: Tokio (with full features enabled)
 - **Data Serialization**: Polars (utilizing Parquet and Lazy features)
 
-Sources: [README.md:32-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L32-L35), [Cargo.toml:1-17](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L1-L17)
+Sources: [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md), [Cargo.toml:1-17](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L1-L17)
 
 ### Key Libraries
 | Dependency | Version | Purpose |
@@ -30,7 +30,7 @@ Sources: [README.md:32-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6
 
 Sentry was **removed** from the project (error tracking is now plain stderr with path redaction).
 
-Sources: [Cargo.toml:10-18](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L10-L18)
+Sources: [Cargo.toml:10-18](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L10-L18)
 
 ## Hardware & Driver Requirements
 
@@ -41,7 +41,7 @@ The system requires an NVIDIA GPU supported by the NVIDIA Management Library (NV
 - **NVML**: Must be installed and accessible.
 - **Features**: Support for power usage, temperature, graphics/memory clocks, and PCIe throughput monitoring.
 
-Sources: [README.md:4-6](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L4-L6), [src/main.rs:260-261](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L261)
+Sources: [README.md:7](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L7), [src/main.rs:214-215](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L214-L215)
 
 ### CPU Requirements (Linux Sysfs)
 CPU telemetry relies on specific Linux kernel modules and sysfs interfaces.
@@ -49,7 +49,7 @@ CPU telemetry relies on specific Linux kernel modules and sysfs interfaces.
 - **Intel CPUs**: Requires `intel-rapl` (powercap) driver.
 - **Interfaces**: Access to `/sys/class/hwmon` and `/sys/class/powercap` is required.
 
-Sources: [src/cpu.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L1-L6), [src/cpu.rs:108-135](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L108-L135)
+Sources: [src/cpu.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L1-L6), [src/cpu.rs:108-135](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L108-L135)
 
 The following diagram illustrates how the system discovers hardware interfaces during initialization:
 
@@ -67,7 +67,7 @@ flowchart TD
 ```
 The diagram shows the parallel discovery process for NVIDIA GPU interfaces via NVML and CPU thermal/power interfaces via the Linux filesystem.
 
-Sources: [src/main.rs:252-261](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L252-L261), [src/cpu.rs:24-40](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L24-L40), [src/cpu.rs:108-135](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L108-L135)
+Sources: [src/main.rs:206-215](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L215), [src/cpu.rs:24-40](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L24-L40), [src/cpu.rs:108-135](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L108-L135)
 
 ## System Permissions & Environment
 
@@ -81,7 +81,7 @@ Proper environmental configuration is necessary for session labeling and optimal
 
 | `AGENTOS_GIT_SHA` | local git | Manual override for version tracking in telemetry metadata |
 
-Sources: [src/main.rs:105-110](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L105-L110), [src/main.rs:263-267](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L263-L267), [src/main.rs:64-70](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L64-L70)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:263-267](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L263-L267), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
 
 ### Security and Privacy Considerations
 The collector is designed to be non-intrusive. It does **not** require access to:
@@ -89,7 +89,7 @@ The collector is designed to be non-intrusive. It does **not** require access to
 - Mod scanners or game installation directories
 - Home directory walking (absolute paths are redacted in logs)
 
-Sources: [README.md:15-18](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L15-L18), [src/privacy.rs:1-10](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L1-L10)
+Sources: [README.md:15-18](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L15-L18), [src/privacy.rs:1-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L1-L10)
 
 ### Data Flow and Backpressure
 The system architecture imposes requirements on disk I/O performance. If the disk cannot keep up with the default 5ms polling rate, the system implements backpressure.
@@ -113,12 +113,12 @@ sequenceDiagram
 ```
 The sequence diagram demonstrates the relationship between the high-frequency polling interval and the asynchronous batch-writing mechanism.
 
-Sources: [src/main.rs:142-144](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L142-L144), [src/main.rs:271-274](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L271-L274), [src/main.rs:326-340](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L326-L340)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:229-232](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L229-L232), [src/main.rs:326-340](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L326-L340)
 
 ## Summary
 To run the Gaming Telemetry collector, a user must have a Linux-based system equipped with an NVIDIA GPU and a modern CPU with kernel support for `hwmon` or `powercap`. The runtime environment must be configured with at least a `SESSION_LABEL` to ensure data integrity during neuromorphic training sessions.
 
-Sources: [README.md:32-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L32-L35), [src/main.rs:260-267](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L267)
+Sources: [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md), [src/main.rs:260-267](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L267)
 
 ### Quick Start Guide
 
@@ -127,15 +127,15 @@ Sources: [README.md:32-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*

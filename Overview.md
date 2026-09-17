@@ -5,7 +5,7 @@
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/gaming-telemetry |
-| **Package tip** | `7dcb24a` (v0.1.0) |
+| **Package tip** | `6f0071b` (v0.1.0) |
 | **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/gaming-telemetry](https://www.cubic.dev/wiki/rmems/gaming-telemetry) |
 | **Local export** | `rmems-gaming-telemetry-wiki-v1.md` (downloaded from Cubic) |
 | **Maintained by** | Grok Build: Grok 4.5 (high) |
@@ -31,4 +31,4 @@ Read NVIDIA NVML + Linux CPU sensors; write Parquet for SNN training. No game-in
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*

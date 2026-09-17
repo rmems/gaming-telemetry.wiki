@@ -6,7 +6,7 @@ The Parquet Output Schema defines the structure and data types for high-frequenc
 
 The collector captures metrics from NVIDIA GPUs via NVML and Linux CPUs via `hwmon` and `RAPL` energy counters. These metrics are buffered in memory and written as versioned Parquet batches (e.g., `gpu_telemetry_v2_batch_N.parquet`) to support efficient downstream querying and conversion.
 
-Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L3-L12), [src/main.rs:172-178](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L172-L178)
+Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L12), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
 
 ## Data Structure and Fields
 
@@ -36,7 +36,7 @@ The schema is represented internally by the `GpuSample` struct and translated in
 | `cpu_ccd2_c` | `f32` | Temperature of CPU Core Complex Die 2. |
 | `cpu_package_power_w` | `f32` | CPU package power consumption in Watts (calculated via energy delta). |
 
-Sources: [src/main.rs:136-170](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L170), [src/main.rs:271-290](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L271-L290), [src/cpu.rs:36-69](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L36-L69)
+Sources: [src/main.rs:136-170](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L136-L170), [src/main.rs:271-290](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L290), [src/cpu.rs:36-69](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L36-L69)
 
 ## Missing Measurements: Null vs 0
 
@@ -80,7 +80,7 @@ flowchart TD
 ```
 The collector uses `tokio::task::spawn_blocking` to handle Parquet serialization and disk I/O, ensuring that sensor polling remains responsive even during heavy disk activity.
 
-Sources: [src/main.rs:172-230](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L172-L230), [src/main.rs:252-258](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L252-L258)
+Sources: [src/main.rs:172-230](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L172-L230), [src/main.rs:206-212](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L212)
 
 ## Implementation Details
 
@@ -104,7 +104,7 @@ fn write_to_parquet(samples: Vec<GpuSample>, batch_id: u32, output_dir: &Path) -
     Ok(())
 }
 ```
-Sources: [src/main.rs:172-212](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L172-L212), [Cargo.toml:13](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L13)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
 
 ### CPU Metric Derivation
 While GPU metrics are largely read as point-in-time values from NVML, CPU power is derived from RAPL energy counters. The `CpuMonitor` tracks the energy delta (`microjoules`) over the time elapsed between polls to calculate an accurate Wattage value.
@@ -119,7 +119,7 @@ sequenceDiagram
     Note over CM: Calculate power_w = (delta / 1e6) / elapsed_sec
     CM-->>CM: Update last_time & last_energy
 ```
-Sources: [src/cpu.rs:36-84](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L36-L84)
+Sources: [src/cpu.rs:36-84](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L36-L84)
 
 ## Privacy and Data Integrity
 
@@ -127,13 +127,13 @@ The schema enforces data sanitization and privacy through two primary mechanisms
 1.  **Session Sanitization**: The `session_label` is filtered to allow only alphanumeric characters, underscores, dashes, and periods, with a maximum length of 64 characters to prevent injection or path traversal issues.
 2.  **Path Redaction**: Any absolute system paths (e.g., in error logs) are redacted to replace user home directories with the `$HOME` literal.
 
-Sources: [src/main.rs:118-124](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L118-L124), [src/privacy.rs:13-28](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L13-L28)
+Sources: [src/main.rs:118-124](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L118-L124), [src/privacy.rs:13-28](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L13-L28)
 
 ## Summary
 
 The Parquet Output Schema provides a high-fidelity record of system state during gaming workloads. By combining raw NVIDIA hardware metrics with derived CPU power consumption and session metadata, it creates a robust dataset suitable for training neuromorphic models. The use of versioned batches and the Polars library ensures that data is stored efficiently and remains accessible for high-performance analysis tools like DuckDB or custom CSV exporters.
 
-Sources: [README.md:14-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L14-L25), [src/main.rs:205-212](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L205-L212)
+Sources: [README.md:14-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L14-L25), [src/main.rs:205-212](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L205-L212)
 
 ### CSV Export Format
 
@@ -142,15 +142,15 @@ Sources: [README.md:14-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*

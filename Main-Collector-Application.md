@@ -7,11 +7,11 @@
 
 The Main Collector Application is a high-frequency telemetry gathering tool written in Rust, designed to capture GPU and CPU performance metrics for neuromorphic and Spiking Neural Network (SNN) training. It is game-agnostic, focusing on hardware signals that simulate an artificial "nervous system," such as excitatory signals (power/clock spikes) and inhibitory signals (thermal throttling).
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L12), [src/main.rs:252-255](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L252-L255)
+Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [src/main.rs:206-209](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L209)
 
 The application orchestrates data collection from NVIDIA GPUs via the NVML library and Linux CPU sensors via `hwmon` and `powercap`. It buffers this data in memory and asynchronously writes it to disk in Parquet format, ensuring minimal impact on the host system's performance during high-intensity gaming sessions.
 
-Sources: [README.md:5-10](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L5-L10), [src/main.rs:136-138](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L138)
+Sources: [README.md:5-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L5-L10), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
 
 ## System Architecture
 
@@ -31,7 +31,7 @@ flowchart TD
     C -- Ctrl+C --> H[Graceful Shutdown]
     H --> F
 ```
-Sources: [src/main.rs:260-318](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L318), [src/main.rs:163-176](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L163-L176)
+Sources: [src/main.rs:260-318](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L318), [src/main.rs:163-176](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L163-L176)
 
 ## Core Components
 
@@ -43,7 +43,7 @@ Key metrics captured:
 - **Inhibitory**: Thermal and power throttle bitmasks.
 - **State**: Fan speed and absolute VRAM usage.
 
-Sources: [README.md:10-15](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L10-L15), [src/main.rs:271-285](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L271-L285)
+Sources: [README.md:10-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L10-L15), [src/main.rs:271-285](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L285)
 
 ### 2. CPU Telemetry (CpuMonitor)
 The `CpuMonitor` module tracks CPU performance using Linux-specific interfaces. It calculates package power using a time-delta approach based on energy counters and reads temperatures from `k10temp` (hwmon).
@@ -54,7 +54,7 @@ The `CpuMonitor` module tracks CPU performance using Linux-specific interfaces. 
 | **CCD Temps** | `/sys/class/hwmon/hwmon*/temp3_4_input` | Core Complex Die temperatures. |
 | **Package Power** | `/sys/class/powercap/*/energy_uj` | Calculated via delta of microjoule energy counters. |
 
-Sources: [src/cpu.rs:10-45](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L10-L45), [src/cpu.rs:88-112](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L88-L112)
+Sources: [src/cpu.rs:10-45](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L10-L45), [src/cpu.rs:88-112](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L88-L112)
 
 ### 3. Data Storage Strategy
 Telemetry is stored as `GpuSample` objects in a vector buffer. When the buffer reaches `BUFFER_SIZE` (default 2000 samples), it is swapped out and sent to a background task for Parquet serialization using the `polars` library.
@@ -65,7 +65,7 @@ const MAX_IN_FLIGHT_WRITES: usize = 2;
 ```
 To prevent disk I/O from blocking the collection loop, the application caps the number of concurrent "in-flight" writes. If the disk is too slow, backpressure is applied by waiting for a previous write to complete before proceeding.
 
-Sources: [src/main.rs:136-138](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L138), [src/main.rs:211-225](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L211-L225)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:211-225](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L211-L225)
 
 ## Configuration and Environment
 
@@ -78,7 +78,7 @@ The collector is configured primarily through environment variables to maintain 
 
 | `AGENTOS_GIT_SHA` | String | "unknown" | Used for versioning telemetry batches. |
 
-Sources: [src/main.rs:114-118](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L114-L118), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L265), [README.md:38-42](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L38-L42)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L265), [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
 
 ## Privacy and Safety
 
@@ -87,7 +87,7 @@ The application includes a `privacy` module to ensure that personal information,
 - **Path Redaction**: Replaces occurrences of the user's `$HOME` directory with the literal string `$HOME`.
 - **System Isolation**: The collector specifically avoids walking the filesystem, Steam libraries, or Proton prefixes to maintain user privacy.
 
-Sources: [src/privacy.rs:1-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L1-L25), [README.md:92-94](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L92-L94)
+Sources: [src/privacy.rs:1-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L1-L25), [README.md:285-286](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L285-L286)
 
 ## Data Model (GpuSample)
 
@@ -111,7 +111,7 @@ struct GpuSample {
     cpu_package_power_w: f32,
 }
 ```
-Sources: [src/main.rs:114-134](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L114-L134)
+Sources: [src/main.rs:114-134](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L114-L134)
 
 ## Graceful Shutdown
 The application listens for `SIGINT` (Ctrl+C). Upon receiving the signal, it:
@@ -119,7 +119,7 @@ The application listens for `SIGINT` (Ctrl+C). Upon receiving the signal, it:
 2. Awaits all "in-flight" asynchronous writes to complete.
 3. Reports any write failures that occurred during the session.
 
-Sources: [src/main.rs:232-250](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L232-L250), [src/main.rs:341-352](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L341-L352)
+Sources: [src/main.rs:232-250](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L232-L250), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
 
 ## Summary
 The Main Collector Application serves as a high-performance data acquisition engine for gaming hardware telemetry. By utilizing asynchronous Rust, NVML, and Linux energy counters, it provides the high-fidelity data necessary for training neuromorphic models while ensuring system stability and user privacy through a non-intrusive, game-agnostic design.
@@ -131,15 +131,15 @@ The Main Collector Application serves as a high-performance data acquisition eng
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
