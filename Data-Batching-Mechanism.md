@@ -85,7 +85,7 @@ The batching mechanism's behavior is influenced by several runtime environment v
 
 - `POLL_INTERVAL_MS`: Controls the granularity of the data. Defaults to 5ms.
 - `SESSION_LABEL`: A string tag applied to every row in the batch, used for categorizing data by game title (e.g., `kcd2`, `cp2077`).
-- `AGENTOS_GIT_SHA`: Used for Sentry release tracking and telemetry versioning.
+- `AGENTOS_GIT_SHA`: Preferred source of the build git SHA recorded in the session manifest (falls back to the build.rs-embedded SHA, then `unknown`).
 
 Sources: [src/main.rs:98-110](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L98-L110), [src/main.rs:265-271](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L265-L271), [README.md:46-51](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L46-L51)
 
@@ -93,7 +93,7 @@ Sources: [src/main.rs:98-110](https://github.com/rmems/gaming-telemetry/blob/ea6
 
 During the batching process, errors (such as disk full or permission issues) are handled by:
 1.  **Redaction**: Any paths in error messages are passed through `privacy::redact_personal_path` to replace local user directories with `$HOME`.
-2.  **Reporting**: Failures are captured by Sentry if `SENTRY_AUTH_TOKEN` is configured.
+2.  **Reporting**: Failures are written to stderr with path redaction; Sentry was removed from the project.
 3.  **Graceful Shutdown**: Upon receiving `Ctrl+C`, the system executes `perform_shutdown`, which flushes the current remaining buffer and waits for all in-flight writes to complete before exiting.
 
 Sources: [src/privacy.rs:1-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L1-L25), [src/main.rs:210-221](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L210-L221), [src/main.rs:245-261](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L245-L261)

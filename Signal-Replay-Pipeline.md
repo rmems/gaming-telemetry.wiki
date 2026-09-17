@@ -100,7 +100,7 @@ Sources: [src/main.rs:260-330](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Canonical Replay Format
 
-Downstream consumers (e.g., `corinth-canal`) require a stable 5-column CSV schema. This is generated via the `export_csv` utility from the Parquet batches.
+Downstream consumers (e.g., `corinth-canal`) require the stable canonical CSV schema (6 columns: the five measurement columns plus `session_label` last). This is generated via the `export_csv` utility from the Parquet batches.
 
 | Column | Description | Source File Reference |
 | :--- | :--- | :--- |
@@ -131,7 +131,7 @@ Configuration is managed primarily through environment variables:
 | `SESSION_LABEL` | N/A (Required) | Identifier for the game/workload session |
 | `POLL_INTERVAL_MS` | `5` | Polling frequency for telemetry |
 | `AGENTOS_GIT_SHA` | "unknown" | Embedded in metadata for build traceability |
-| `SENTRY_AUTH_TOKEN` | (Optional) | Enables error tracking and crash reporting |
+
 
 Sources: [src/main.rs:20-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L20-L25), [src/main.rs:109-112](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L109-L112), [src/main.rs:255-260](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L255-L260)
 

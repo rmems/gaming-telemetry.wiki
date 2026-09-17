@@ -2,7 +2,7 @@
 
 # CSV Export Format
 
-The CSV Export Format is a stable, canonical data representation used to facilitate the replay of gaming telemetry data within the `corinth-canal` ecosystem. While the primary data collection engine writes high-frequency hardware metrics into Parquet batches, the CSV format serves as a simplified, 5-column schema specifically optimized for training Spiking Neural Networks (SNNs) and neuromorphic models.
+The CSV Export Format is a stable, canonical data representation used to facilitate the replay of gaming telemetry data within the `corinth-canal` ecosystem. While the primary data collection engine writes high-frequency hardware metrics into Parquet batches, the CSV format serves as a simplified, 6-column schema specifically optimized for training Spiking Neural Networks (SNNs) and neuromorphic models.
 
 This format abstracts complex GPU and CPU internals into a streamlined set of core signals: timestamp, temperature, and power consumption. This ensures compatibility with the `csv_replay` examples in downstream consumers.
 Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L12), [README.md:78-85](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L78-L85)
@@ -34,10 +34,10 @@ Sources: [README.md:78-85](https://github.com/rmems/gaming-telemetry/blob/ea6dc6
 
 ## Canonical CSV Schema
 
-The export process transforms the extensive internal `GpuSample` struct into a fixed 5-column header. This conversion includes unit normalization, such as converting milliwatts (mW) to watts (W).
+The export process transforms the extensive internal `GpuSample` struct into a fixed 6-column header. This conversion includes unit normalization, such as converting milliwatts (mW) to watts (W).
 
 ### CSV Header Definition
-`timestamp_ms,gpu_temp_c,gpu_power_w,cpu_tctl_c,cpu_package_power_w`
+`timestamp_ms,gpu_temp_c,gpu_power_w,cpu_tctl_c,cpu_package_power_w,session_label`
 
 ### Field Specifications
 | Column | Description | Data Source / Mapping |
@@ -47,6 +47,11 @@ The export process transforms the extensive internal `GpuSample` struct into a f
 | `gpu_power_w` | GPU power usage in Watts. | `power_usage_mw / 1000.0` |
 | `cpu_tctl_c` | CPU control temperature (Tctl) in Celsius. | `cpu_tctl_c` (hwmon/k10temp) |
 | `cpu_package_power_w` | CPU package power usage in Watts. | `cpu_package_power_w` (RAPL delta) |
+| `session_label` | Sanitized session identifier (same for every row of a run). | `session_label` |
+
+`session_label` is appended **last** so a consumer reading the original five columns positionally keeps working, while multi-title captures become separable — the whole point of recording the label in the first place. Missing sensor reads export as empty cells, never fabricated zeros (see [Parquet Output Schema](Parquet-Output-Schema)).
+
+The column contract lives in `gaming_telemetry::export::CANONICAL_COLUMNS`, not inside the `export_csv` binary, so the column set and batch ordering are unit-tested. `export_csv` accepts a whole session directory (exports every batch in order under one header) or a single batch file.
 
 Sources: [README.md:69-76](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L69-L76), [src/main.rs:135-154](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L135-L154), [src/cpu.rs:48-55](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L48-L55)
 

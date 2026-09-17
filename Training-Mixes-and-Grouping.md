@@ -91,7 +91,7 @@ Telemetry is collected at a default 5ms interval (`POLL_INTERVAL_MS`). Samples a
 Sources: [src/main.rs:161-163](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L161-L163), [src/main.rs:215-225](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L215-L225)
 
 ### Source Privacy in Logs
-When errors occur during the writing or grouping process, file paths are redacted to protect user privacy. The `privacy::redact_home` function replaces absolute home directory paths with a `$HOME` literal in log output and Sentry reports.
+When errors occur during the writing or grouping process, file paths are redacted to protect user privacy. The `privacy::redact_home` / `redact_personal_path` functions replace absolute home directory paths with `$HOME` (and login-name components with `$USER`) in log output.
 Sources: [src/privacy.rs:18-24](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L18-L24), [src/main.rs:242-246](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L242-L246)
 
 ## Summary

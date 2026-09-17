@@ -121,12 +121,12 @@ Sessions are identified by a `SESSION_LABEL`, which is sanitized to ensure it re
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | Unique tag for the current training run (e.g., `kcd2`, `cp2077`). | `""` (Empty) |
 | `POLL_INTERVAL_MS` | Frequency of hardware polling in milliseconds. | `5` |
-| `SENTRY_AUTH_TOKEN` | Enables remote error tracking and performance monitoring. | `None` |
+
 
 Sources: [README.md:38-51](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L38-L51), [src/main.rs:105-132](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L105-L132), [src/main.rs:241-245](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L241-L245)
 
 ### Privacy and Path Redaction
-Since telemetry might be collected on developer machines, the `privacy` module redacts absolute home paths in error logs and Sentry reports to prevent leaking personal information.
+Since telemetry might be collected on developer machines, the `privacy` module redacts absolute home paths in error logs to prevent leaking personal information.
 
 Sources: [src/privacy.rs:5-24](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L5-L24)
 

@@ -93,10 +93,10 @@ Sources: [src/main.rs:151-160](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Configuration and Privacy
 
-Hardware monitoring behavior can be influenced by environment variables, and error reporting is managed through Sentry with path redaction to protect user privacy.
+Hardware monitoring behavior can be influenced by environment variables, and error reporting writes to stderr with path redaction to protect user privacy (Sentry was removed).
 
 *   **Polling Interval**: Controlled via `POLL_INTERVAL_MS` (default is 5ms).
-*   **Path Redaction**: Any errors encountered during file operations (e.g., permission issues reading `/sys`) are passed through `privacy::redact_personal_path` to ensure absolute home directory paths are not leaked to logs or Sentry.
+*   **Path Redaction**: Any errors encountered during file operations (e.g., permission issues reading `/sys`) are passed through `privacy::redact_personal_path` to ensure absolute home directory paths are not leaked to logs.
 *   **Session Labeling**: Each batch of CPU data is tagged with a `SESSION_LABEL` to identify the specific game or workload being monitored.
 
 Sources: [src/main.rs:271-280](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L271-L280), [src/privacy.rs:23-28](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L23-L28), [src/main.rs:136-143](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L143)

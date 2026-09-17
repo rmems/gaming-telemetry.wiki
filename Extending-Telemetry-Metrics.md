@@ -134,7 +134,7 @@ When extending metrics, developers must respect the following system parameters 
 Sources: [src/main.rs:149-151](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L149-L151), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L265)
 
 ## Privacy and Safety
-Any new metrics that involve file paths or system identifiers must be processed through the `privacy` module. The `redact_personal_path` function is used to ensure that user-specific information (like `$HOME` paths) is redacted from logs and metadata before being sent to Sentry or saved in telemetry.
+Any new metrics that involve file paths or system identifiers must be processed through the `privacy` module. The `redact_personal_path` function ensures that user-specific information (like `$HOME` paths) is redacted from logs and metadata.
 
 Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L8-L25), [src/main.rs:219-222](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L219-L222)
 

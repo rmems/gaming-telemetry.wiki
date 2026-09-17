@@ -66,7 +66,7 @@ Workstation setup involves defining session labels and polling intervals via env
 | :--- | :--- | :--- | :--- |
 | `SESSION_LABEL` | String | (empty) | A sanitized ASCII label identifying the game or workload (e.g., `kcd2`, `cp2077`). |
 | `POLL_INTERVAL_MS` | Integer | 5 | Frequency of hardware sensor polling in milliseconds. |
-| `SENTRY_AUTH_TOKEN` | String | (empty) | Optional token for error reporting and telemetry monitoring. |
+
 
 Sources: [src/main.rs:107-111](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L107-L111), [src/main.rs:246-250](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L246-L250), [README.md:58-65](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L58-L65)
 

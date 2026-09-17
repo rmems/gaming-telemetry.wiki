@@ -83,7 +83,7 @@ sequenceDiagram
 Sources: [src/cpu.rs:71-92](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L71-L92)
 
 ### Privacy and Path Redaction
-Since telemetry logs may contain file paths (e.g., in error messages), the system includes a privacy module. It redacts the user's `$HOME` directory path to prevent personal information from being captured in logs or Sentry reports.
+Since telemetry logs may contain file paths (e.g., in error messages), the system includes a privacy module. It redacts the user's `$HOME` directory path to prevent personal information from being captured in logs.
 
 Sources: [src/privacy.rs:10-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L10-L25), [src/main.rs:202-205](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L202-L205)
 
@@ -95,7 +95,7 @@ The polling behavior is primarily controlled through environment variables.
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | (Empty) | Label for the current data capture session. |
 | `POLL_INTERVAL_MS` | `5` | The frequency at which sensors are polled. |
-| `AGENTOS_GIT_SHA` | "unknown"| Used for Sentry release tracking. |
+| `AGENTOS_GIT_SHA` | "unknown" | Git SHA recorded in the session manifest (falls back to the build.rs-embedded SHA, then `unknown`). |
 
 Sources: [src/main.rs:17-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L17-L25), [src/main.rs:88-91](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L88-L91), [src/main.rs:256-261](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L256-L261)
 

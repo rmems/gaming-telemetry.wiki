@@ -27,7 +27,7 @@ The collector's behavior is primarily managed through environment variables rath
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | Short ASCII identifier for the current capture run (e.g., `kcd2`). | `""` (Empty) |
 | `POLL_INTERVAL_MS` | Frequency of hardware polling in milliseconds. | `5` |
-| `SENTRY_AUTH_TOKEN` | Token for Sentry error reporting (optional). | None |
+
 | `AGENTOS_GIT_SHA` | Manual override for the Git SHA in telemetry metadata. | Local Git HEAD |
 
 Sources: [README.md:44-52](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L44-L52), [src/main.rs:69-105](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L69-L105), [src/main.rs:245-255](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L245-L255)
@@ -126,7 +126,7 @@ Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Data Export
 
-Once data is captured in Parquet format, it can be exported to a canonical 5-column CSV for use in downstream tools like `corinth-canal`.
+Once data is captured in Parquet format, it can be exported to the canonical 6-column CSV (the five measurement columns plus `session_label` last) for use in downstream tools like `corinth-canal`.
 
 ```bash
 cargo run --bin export_csv -- "$SESSION_DIR/gpu_telemetry_v2_batch_1.parquet" canonical.csv

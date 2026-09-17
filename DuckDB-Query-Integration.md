@@ -2,6 +2,13 @@
 
 # DuckDB Query Integration
 
+> **Feature-gated binary.** `query` is *not* built by default. It lives behind the `query` cargo feature, because DuckDB is taken with `bundled` (compiled from C++ source), which dominates this repo's build time and peak RAM on a workstation that is also running the game being measured. Build it only when you need ad-hoc SQL analysis:
+>
+> ```bash
+> cargo build --release --features query --bin query
+> ```
+
+
 ## Introduction
 
 The DuckDB Query Integration in the Gaming Telemetry project serves as an optional utility for analyzing high-frequency GPU and CPU telemetry data stored in Parquet format. While the primary purpose of the project is to collect hardware signals for Spiking Neural Network (SNN) training, DuckDB provides a powerful SQL-based interface to query and inspect these captures without requiring complex ETL pipelines.

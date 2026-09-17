@@ -63,7 +63,7 @@ Sources: [src/main.rs:136-138](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Logging and Data Integrity
 
-The system uses Sentry for error tracking and a privacy-aware redaction layer for logs.
+The system uses a privacy-aware redaction layer for logs; errors are written to stderr (Sentry was removed).
 
 ### Path Redaction in Logs
 When reporting errors (e.g., Parquet write failures), the system redacts the user's `$HOME` path to prevent leaking personal information in logs.
@@ -97,7 +97,7 @@ sequenceDiagram
     else Write Failure
         D-->>W: IO Error
         W->>C: Record write_failure++
-        Note right of C: Error reported to Sentry
+        Note right of C: Error written to stderr with paths redacted
     end
 ```
 The sequence of data flow from collection to disk, including error handling.
@@ -110,7 +110,7 @@ To resolve collection issues, verify that:
 2. The user has read access to `/sys/class/hwmon` and `/sys/class/powercap`.
 3. `SESSION_LABEL` is set to distinguish training runs.
 4. Disk space is sufficient for Parquet batches (2000 samples per batch).
-5. `SENTRY_AUTH_TOKEN` is set if remote error monitoring is required.
+
 
 Sources: [README.md:36-46](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L36-L46), [src/main.rs:72-85](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L72-L85)
 

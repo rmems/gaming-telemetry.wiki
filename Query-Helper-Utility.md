@@ -2,6 +2,13 @@
 
 # Query Helper Utility
 
+> **Feature-gated binary.** `query` is *not* built by default. It lives behind the `query` cargo feature, because DuckDB is taken with `bundled` (compiled from C++ source), which dominates this repo's build time and peak RAM on a workstation that is also running the game being measured. Build it only when you need ad-hoc SQL analysis:
+>
+> ```bash
+> cargo build --release --features query --bin query
+> ```
+
+
 The Query Helper Utility is an optional tool within the `gaming-telemetry` project designed to facilitate data analysis of captured hardware metrics. It leverages DuckDB to provide a mechanism for querying high-frequency GPU and CPU telemetry data stored in Parquet batches. This utility serves as a bridge between the raw neuromorphic data collection and the analysis required for Spiking Neural Network (SNN) training.
 
 Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L12), [README.md:73-75](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L73-L75)

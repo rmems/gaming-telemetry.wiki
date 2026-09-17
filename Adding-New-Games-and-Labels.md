@@ -74,7 +74,7 @@ sequenceDiagram
     Op->>Coll: SIGINT (Ctrl+C)
     Coll->>PQ: Flush final buffer
     Op->>CSV: Run export_csv tool
-    Note right of CSV: 5-column stable schema
+    Note right of CSV: 6-column canonical schema (session_label last)
 ```
 This diagram depicts the lifecycle of telemetry data from the initial labeling by an operator to the final CSV export used for SNN training.
 Sources: [README.md:85-98](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L85-L98), [src/main.rs:275-350](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L275-L350)

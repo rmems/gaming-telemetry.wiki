@@ -101,7 +101,7 @@ The collector's behavior is primarily driven by environment variables:
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | Identifier used for labeling all rows in a session. | Required |
 | `POLL_INTERVAL_MS` | The frequency of telemetry polling in milliseconds. | `5` |
-| `SENTRY_AUTH_TOKEN` | Token for error reporting via Sentry. | Disabled if unset |
+| `WORKLOAD_CLASS` | Workload classification recorded in the session manifest. | Defaults to `gaming` |
 
 Sources: [src/main.rs:128-130](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L128-L130), [src/main.rs:253-257](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L253-L257), [src/main.rs:59-63](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L59-L63)
 

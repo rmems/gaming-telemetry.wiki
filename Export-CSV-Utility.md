@@ -2,7 +2,7 @@
 
 # Export CSV Utility
 
-The Export CSV Utility is a specialized tool within the Gaming Telemetry project designed to convert high-frequency hardware telemetry data from its raw Parquet storage format into a simplified, canonical CSV format. This utility serves as a bridge between the data collection phase—which captures extensive GPU and CPU metrics for neuromorphic training—and the `corinth-canal` replay system, which requires a specific 5-column schema for processing.
+The Export CSV Utility is a specialized tool within the Gaming Telemetry project designed to convert high-frequency hardware telemetry data from its raw Parquet storage format into a simplified, canonical CSV format. This utility serves as a bridge between the data collection phase—which captures extensive GPU and CPU metrics for neuromorphic training—and the `corinth-canal` replay system, which requires a specific 6-column schema for processing.
 
 Sources: [README.md:1-10](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L10), [README.md:84-86](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L84-L86)
 
@@ -81,18 +81,18 @@ The utility relies on the `polars` framework for efficient Parquet reading and d
 
 ```toml
 [dependencies]
-nvml-wrapper = { version = "0.12", features = ["serde"] }
-tokio = { version = "1", features = ["full"] }
-polars = { version = "0.46", features = ["parquet", "lazy"] }
+nvml-wrapper = { version = "0.13.0", features = ["serde"] }
+tokio = { version = "1.53.1", features = ["full"] }
+polars = { version = "0.55.2", features = ["parquet", "lazy"] }
 ```
 Sources: [Cargo.toml:11-13](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L11-L13)
 
 ## Privacy and Path Redaction
-During the export process, if errors occur (such as file access issues), the system utilizes privacy utilities to ensure that absolute paths (e.g., `/home/user/...`) are redacted to `$HOME` before being logged to Sentry or the console.
+During the export process, if errors occur (such as file access issues), the system utilizes privacy utilities to ensure that absolute paths (e.g., `/home/user/...`) are redacted to `$HOME` before being written to stderr (Sentry was removed; the whole error chain is flattened through the redactor because polars embeds absolute paths in its own error messages).
 Sources: [src/privacy.rs:16-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L16-L25), [src/main.rs:188-195](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L188-L195)
 
 ## Summary
-The Export CSV Utility is a vital transformation layer that converts comprehensive hardware telemetry into a simplified, standardized format. By filtering 19 fields down to 5 and performing necessary unit conversions (mW to W), it ensures compatibility with the downstream `corinth-canal` replay ecosystem while maintaining the temporal integrity of high-frequency (200Hz) telemetry data.
+The Export CSV Utility is a vital transformation layer that converts comprehensive hardware telemetry into a simplified, standardized format. By projecting the full schema down to the 6 canonical columns (`CANONICAL_COLUMNS` in `gaming_telemetry::export`) and performing necessary unit conversions (mW to W), it ensures compatibility with the downstream `corinth-canal` replay ecosystem while maintaining the temporal integrity of high-frequency (200Hz) telemetry data.
 
 ### Query Helper Utility
 

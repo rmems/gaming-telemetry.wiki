@@ -43,8 +43,8 @@ The execution context is heavily influenced by environment variables, which dete
 | `SESSION_LABEL` | Session Tracking | A string label (e.g., `kcd2`, `cp2077`) applied to every row in a run. |
 | `POLL_INTERVAL_MS` | Loop Timing | Determines the frequency of hardware polling (Default: 5ms). |
 | `AGENTOS_GIT_SHA` | Versioning | Manual override for identifying the build version. |
-| `SENTRY_AUTH_TOKEN` | Error Reporting | Enables Sentry integration for crash and error logging. |
-| `SENTRY_ENVIRONMENT` | Context Tagging | Tags Sentry reports (e.g., `local`, `ci-test`). |
+| `AGENTOS_GIT_SHA` | Build identity | Git SHA recorded in the session manifest; falls back to the build.rs-embedded SHA, then `unknown`. |
+
 
 Sources: [src/main.rs:105-107](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L105-L107), [src/main.rs:245-250](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L245-L250), [src/main.rs:12-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L12-L25), [src/main.rs:72-80](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L72-L80)
 

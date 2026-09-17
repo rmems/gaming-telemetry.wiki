@@ -10,10 +10,10 @@ Sources: [README.md:1-8](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dd
 
 ## Software Dependencies
 
-The project is built using the Rust programming language (2021 edition) and relies on several external libraries and system interfaces for telemetry acquisition and data serialization.
+The project is built using the Rust programming language (2024 edition) and relies on several external libraries and system interfaces for telemetry acquisition and data serialization.
 
 ### Core Build and Runtime Requirements
-- **Language**: Rust / Cargo (Edition 2021)
+- **Language**: Rust / Cargo (Edition 2024), MSRV **1.98.0** (pinned in `Cargo.toml` `rust-version`, `rust-toolchain.toml` `channel`, and the CI toolchain matrix — a CI guard fails if the three drift)
 - **Operating System**: Linux (developed and tested on Fedora)
 - **Async Runtime**: Tokio (with full features enabled)
 - **Data Serialization**: Polars (utilizing Parquet and Lazy features)
@@ -23,11 +23,12 @@ Sources: [README.md:32-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6
 ### Key Libraries
 | Dependency | Version | Purpose |
 | :--- | :--- | :--- |
-| `nvml-wrapper` | 0.12 | Rust bindings for NVIDIA Management Library (NVML) |
-| `polars` | 0.46 | High-performance data manipulation and Parquet writing |
-| `tokio` | 1.0 | Asynchronous runtime for polling and I/O tasks |
-| `duckdb` | 1.1 | Embedded database for querying telemetry batches |
-| `sentry` | 0.48 | Error tracking and crash reporting (optional) |
+| `nvml-wrapper` | 0.13.0 | Rust bindings for NVIDIA Management Library (NVML) |
+| `polars` | 0.55.2 | High-performance data manipulation and Parquet writing |
+| `tokio` | 1.53.1 | Asynchronous runtime for polling and I/O tasks |
+| `duckdb` | 1.10505.0 | Embedded database for querying telemetry batches (optional `query` feature only; default build omits it) |
+
+Sentry was **removed** from the project (error tracking is now plain stderr with path redaction).
 
 Sources: [Cargo.toml:10-18](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L10-L18)
 
@@ -77,7 +78,7 @@ Proper environmental configuration is necessary for session labeling and optimal
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | N/A | Identifier for the current data capture session (e.g., `cp2077`) |
 | `POLL_INTERVAL_MS` | 5 | Time between telemetry samples in milliseconds |
-| `SENTRY_AUTH_TOKEN` | N/A | DSN for Sentry error reporting (optional) |
+
 | `AGENTOS_GIT_SHA` | local git | Manual override for version tracking in telemetry metadata |
 
 Sources: [src/main.rs:105-110](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L105-L110), [src/main.rs:263-267](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L263-L267), [src/main.rs:64-70](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L64-L70)

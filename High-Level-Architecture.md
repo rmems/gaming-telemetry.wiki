@@ -86,7 +86,7 @@ The system includes utilities to redact sensitive user information from logs and
 Sources: [src/privacy.rs:10-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L10-L25)
 
 ## Error Handling and Integration
-The project uses `anyhow` for error management and integrates with **Sentry** for crash reporting and error tracking. Sentry initialization includes Git SHA resolution to ensure telemetry data is linked to specific builds.
+The project uses `anyhow` for error management. Crash reporting goes to stderr with path redaction; Sentry was removed. Build identity (Git SHA) is still resolved — via `AGENTOS_GIT_SHA`, the build.rs-embedded SHA, or `unknown` — and recorded in the session manifest instead.
 Sources: [src/main.rs:52-90](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L52-L90), [Cargo.toml:19-19](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L19)
 
 ## Conclusion

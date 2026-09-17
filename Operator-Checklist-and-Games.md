@@ -102,7 +102,7 @@ Sources: [src/main.rs:141-160](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Privacy and Path Redaction
 
-A critical component of the operator workflow is ensuring that personal information (such as system paths) is not leaked into Sentry logs or query outputs. The `privacy.rs` module provides helpers to redact the user's home directory.
+A critical component of the operator workflow is ensuring that personal information (such as system paths) is not leaked into logs or query outputs. The `privacy.rs` module provides helpers to redact the user's home directory.
 
 ```rust
 pub fn redact_home(text: &str) -> String {
@@ -114,7 +114,7 @@ pub fn redact_home(text: &str) -> String {
 ```
 Sources: [src/privacy.rs:20-25](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L20-L25)
 
-This redaction is applied to all I/O error messages before they are sent to external monitoring services like Sentry.
+This redaction is applied to all I/O error messages before they are written to stderr (Sentry was removed; there is no external error-reporting service).
 Sources: [src/main.rs:199-201](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L199-L201)
 
 ## Conclusion

@@ -13,18 +13,19 @@ Sources: [README.md:3-8](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dd
 Before compiling, the system must meet specific hardware and software requirements. The project is developed and tested on Fedora Linux.
 
 ### Software Requirements
-*   **Rust Toolchain**: The project requires Rust and Cargo (Edition 2021).
+*   **Rust Toolchain**: The project requires Rust and Cargo (Edition 2024; MSRV 1.98.0 — see the pinned toolchain table below).
 *   **NVIDIA Drivers**: Must include NVML (NVIDIA Management Library) support.
 *   **Linux Kernel Interfaces**: Requires access to `/sys/class/hwmon` for CPU temperatures and `/sys/class/powercap` for RAPL energy counters.
 
 ### Core Dependencies
 | Dependency | Purpose | Version |
 | :--- | :--- | :--- |
-| `nvml-wrapper` | NVIDIA GPU telemetry | 0.12 |
-| `tokio` | Async runtime and signal handling | 1.0 |
-| `polars` | Parquet file writing and data manipulation | 0.46 |
-| `duckdb` | OLAP query support for telemetry analysis | 1.1 |
-| `sentry` | Error tracking and crash reporting | 0.48 |
+| `nvml-wrapper` | NVIDIA GPU telemetry | 0.13.0 |
+| `tokio` | Async runtime and signal handling | 1.53.1 |
+| `polars` | Parquet file writing and data manipulation | 0.55.2 |
+| `duckdb` | OLAP query support for telemetry analysis (optional `query` feature only) | 1.10505.0 |
+
+Sentry was removed; error reporting is plain stderr with path redaction (see Privacy-and-Redaction-Mechanisms).
 
 Sources: [README.md:31-35](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L31-L35), [Cargo.toml:10-18](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L10-L18), [src/cpu.rs:88-112](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L88-L112)
 
@@ -38,8 +39,18 @@ To build the release version of the collector:
 cargo build --release --bin gaming-telemetry
 ```
 
+### Building the Optional Query Binary
+The `query` helper requires the `query` cargo feature (which compiles bundled DuckDB from C++ source — the dominant build time and peak RAM in this repo), so a default build skips it:
+```bash
+cargo build --release --features query  # plus the DuckDB helper
+```
+Build `query` on a workstation that is also running the game you are measuring with a capped job count, e.g. `cargo build --features query -j 8`.
+
+### Reproducible Builds
+`Cargo.lock` is committed and the toolchain is pinned (MSRV **1.98.0** in `Cargo.toml` `rust-version`, `rust-toolchain.toml`, and every CI job); a CI guard fails the build if the pins drift. GitHub Actions are SHA-pinned.
+
 ### Build-time Metadata Resolution
-During compilation and execution, the system attempts to resolve versioning information to aid in telemetry labeling and Sentry reporting. The `git_sha()` function retrieves the local Git commit hash, preferring environment variables provided by CI/CD pipelines.
+During compilation and execution, the system records build identity into the session manifest (see Session-Manifest). The `git_sha()` function retrieves the local Git commit hash, preferring environment variables provided by CI/CD pipelines.
 
 ```mermaid
 flowchart TD
@@ -55,18 +66,20 @@ Sources: [src/main.rs:18-38](https://github.com/rmems/gaming-telemetry/blob/ea6d
 
 ## Build Configuration and Binaries
 
-The workspace contains multiple entry points defined in `src/main.rs` and referenced via Cargo commands.
+The package is a shared `gaming_telemetry` library plus three binaries declared in `Cargo.toml` (`[[bin]]` targets in `src/bin/`).
 
 ### Binary Targets
+The package ships a shared library (`gaming_telemetry`) plus three binaries:
+
 1.  **gaming-telemetry**: The main daemon that polls GPU/CPU sensors every 5ms (default) and writes Parquet batches.
-2.  **export_csv**: A utility to convert Parquet batches into a canonical 5-column CSV format for the `corinth-canal` replay system.
-3.  **query**: A DuckDB-powered helper for analyzing captured telemetry files.
+2.  **export_csv**: A utility to convert Parquet batches into the canonical 6-column CSV format for the `corinth-canal` replay system (accepts a whole session directory or a single batch file).
+3.  **query**: A DuckDB-powered helper for analyzing captured telemetry files (requires `--features query`).
 
 ### Feature Configuration
 The `Cargo.toml` file enables specific features for performance and functionality:
 *   **Polars**: Enabled with `parquet` and `lazy` features for efficient batch writing.
 *   **Tokio**: Enabled with `full` features to support multi-threaded task spawning for I/O backpressure management.
-*   **Sentry**: Configured with `backtrace` and `tokio` transport for robust error reporting during data capture.
+*   **query** (opt-in): Enables the `query` binary and its bundled-DuckDB dependency; off by default so the collector build stays small and fast.
 
 Sources: [Cargo.toml:10-18](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/Cargo.toml#L10-L18), [README.md:55-75](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L55-L75), [src/main.rs:136-160](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L160)
 
@@ -78,7 +91,7 @@ When compiling, the compiler links several internal modules that handle specific
 classDiagram
     class Main {
         +resolve_session_label()
-        +init_sentry()
+        +redact_personal_path()
         +write_to_parquet()
     }
     class CpuMonitor {
@@ -96,6 +109,7 @@ classDiagram
 ```
 
 ### Module Responsibilities
+*   **src/lib.rs**: Shared `gaming_telemetry` library — manifest, timing, session, privacy, export, and CPU modules used by the collector and all helper binaries (replaces the old `#[path]` include trick).
 *   **src/main.rs**: Orchestrates the async loop, handles NVIDIA NVML calls, and manages the Parquet write buffer.
 *   **src/cpu.rs**: Discovers system paths for `k10temp` and RAPL counters to calculate package power via time-delta measurement.
 *   **src/privacy.rs**: Provides utilities to redact personal home directories from logs and telemetry to ensure operator privacy.

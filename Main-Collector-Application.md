@@ -2,6 +2,9 @@
 
 # Main Collector Application
 
+> The shared `gaming_telemetry` **library crate** (`src/lib.rs`) now hosts the manifest, timing, session, privacy, export, and CPU modules. The collector binary and all helper binaries (`export_csv`, `query`) use that one tested implementation instead of the old `#[path]` include trick, which duplicated a module into every binary that wanted it.
+
+
 The Main Collector Application is a high-frequency telemetry gathering tool written in Rust, designed to capture GPU and CPU performance metrics for neuromorphic and Spiking Neural Network (SNN) training. It is game-agnostic, focusing on hardware signals that simulate an artificial "nervous system," such as excitatory signals (power/clock spikes) and inhibitory signals (thermal throttling).
 
 Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L1-L12), [src/main.rs:252-255](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L252-L255)
@@ -72,7 +75,7 @@ The collector is configured primarily through environment variables to maintain 
 | :--- | :--- | :--- | :--- |
 | `SESSION_LABEL` | String | N/A | Identifier for the current run (e.g., `kcd2`, `cp2077`). |
 | `POLL_INTERVAL_MS` | Integer | 5 | Time between telemetry samples in milliseconds. |
-| `SENTRY_AUTH_TOKEN` | String | N/A | DSN for error reporting via Sentry. |
+
 | `AGENTOS_GIT_SHA` | String | "unknown" | Used for versioning telemetry batches. |
 
 Sources: [src/main.rs:114-118](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L114-L118), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L260-L265), [README.md:38-42](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L38-L42)

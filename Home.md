@@ -5,7 +5,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `7dcb24a` |
+| **Tip (main)** | `6f0071b` |
 | **Repo** | https://github.com/rmems/gaming-telemetry |
 | **Live wiki** | https://github.com/rmems/gaming-telemetry/wiki |
 | **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/gaming-telemetry |
@@ -16,7 +16,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - **Maintained by:** Grok Build: Grok 4.5 (high)
 - **Primary outline source:** Cubic AI Wiki — https://www.cubic.dev/wiki/rmems/gaming-telemetry
 - **Local export used for this mirror:** `rmems-gaming-telemetry-wiki-v1.md` (downloaded from Cubic; intro page [p-intro](https://www.cubic.dev/wiki/rmems/gaming-telemetry?page=p-intro))
-- **Package source of truth:** https://github.com/rmems/gaming-telemetry @ `7dcb24a`
+- **Package source of truth:** https://github.com/rmems/gaming-telemetry @ `6f0071b`
 
 ## Start Here
 
@@ -30,6 +30,8 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | [High-Level Architecture](High-Level-Architecture) | |
 | [Neuromorphic Concept Mapping](Neuromorphic-Concept-Mapping) | |
 | [Polling Loop Design](Polling-Loop-Design) | |
+| [Session Manifest and Timing Quality](Session-Manifest) | `session_manifest.json` sidecar, stale-temp sweep, timing percentiles |
+| [CI and Quality](CI-and-Quality) | GitHub Actions jobs, MSRV pin guard, DeepSource analyzers |
 | [Privacy and Redaction Mechanisms](Privacy-and-Redaction-Mechanisms) | |
 | [NVML GPU Sensor Polling](NVML-GPU-Sensor-Polling) | |
 | [NVML GPU Sensor Polling (Part 2)](NVML-GPU-Sensor-Polling-Part-2) | |
@@ -67,6 +69,8 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - [Customizing Polling Intervals](Customizing-Polling-Intervals)
 - [Adding New Games and Labels](Adding-New-Games-and-Labels)
 - [Extending Telemetry Metrics](Extending-Telemetry-Metrics)
+- [Session Manifest and Timing Quality](Session-Manifest)
+- [CI and Quality](CI-and-Quality)
 
 ## Quick signals map
 
@@ -76,7 +80,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 
 ## Sources
 
-- Package: https://github.com/rmems/gaming-telemetry @ `7dcb24a`
+- Package: https://github.com/rmems/gaming-telemetry @ `6f0071b`
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/gaming-telemetry
 - Local dump: `rmems-gaming-telemetry-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
@@ -84,6 +88,6 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Refreshed by: KAI (Muse) — repo state verified against main @ 6f0071b*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*

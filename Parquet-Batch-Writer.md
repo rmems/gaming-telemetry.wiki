@@ -84,10 +84,10 @@ Sources: [src/main.rs:136-138](https://github.com/rmems/gaming-telemetry/blob/ea
 
 ## Error Handling and Privacy
 
-The Batch Writer integrates with Sentry for error tracking and employs path redaction to ensure local system information is not leaked in logs.
+The Batch Writer employs path redaction to ensure local system information is not leaked in logs (Sentry was removed; errors go to stderr).
 
 ### Privacy Redaction
-The `privacy` module provides helpers to replace absolute home directory paths with a `$HOME` placeholder. This is applied to error messages before they are sent to Sentry.
+The `privacy` module provides helpers to replace absolute home directory paths with a `$HOME` placeholder. This is applied to error messages before they are written to stderr.
 ```rust
 pub fn redact_personal_path(path: &str) -> String {
     let redacted = redact_home(path);

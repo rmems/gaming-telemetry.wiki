@@ -10,6 +10,8 @@
 - [High-Level Architecture](High-Level-Architecture)
 - [Neuromorphic Concept Mapping](Neuromorphic-Concept-Mapping)
 - [Polling Loop Design](Polling-Loop-Design)
+- [Session Manifest and Timing Quality](Session-Manifest)
+- [CI and Quality](CI-and-Quality)
 - [Privacy and Redaction Mechanisms](Privacy-and-Redaction-Mechanisms)
 - [NVML GPU Sensor Polling](NVML-GPU-Sensor-Polling)
 - [NVML GPU Sensor Polling (Part 2)](NVML-GPU-Sensor-Polling-Part-2)
@@ -38,5 +40,5 @@
 ---
 *Cubic AI Wiki*
 *Grok Build: Grok 4.5 (high)*
-*tip `7dcb24a`*
+*tip `6f0071b`*
 *export `rmems-gaming-telemetry-wiki-v1.md`*

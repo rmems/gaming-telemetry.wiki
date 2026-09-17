@@ -38,6 +38,12 @@ The schema is represented internally by the `GpuSample` struct and translated in
 
 Sources: [src/main.rs:136-170](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L136-L170), [src/main.rs:271-290](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L271-L290), [src/cpu.rs:36-69](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/cpu.rs#L36-L69)
 
+## Missing Measurements: Null vs 0
+
+Every NVML and CPU **sensor** column is **nullable**. A null means *not measured*, never *measured zero*: a failed NVML call (power, temp, clocks, PCIe, fan, VRAM, encoder/decoder, pstate, throttle) or an unreadable CPU sensor now writes `null` instead of a plausible `0`. (Earlier builds used `unwrap_or(0)`, fabricating zeros that downstream ETL refuses.)
+
+A successful read of `0` -- idle encoder, idle PCIe, P0, no throttle, fan stopped -- stays `0`. `session_label` and `timestamp_ms` stay required.
+
 ## Data Flow Architecture
 
 The telemetry system utilizes an asynchronous buffering strategy to minimize the impact of I/O latency on high-frequency sampling (defaulting to 5ms intervals).
@@ -119,7 +125,7 @@ Sources: [src/cpu.rs:36-84](https://github.com/rmems/gaming-telemetry/blob/ea6dc
 
 The schema enforces data sanitization and privacy through two primary mechanisms:
 1.  **Session Sanitization**: The `session_label` is filtered to allow only alphanumeric characters, underscores, dashes, and periods, with a maximum length of 64 characters to prevent injection or path traversal issues.
-2.  **Path Redaction**: Any absolute system paths (e.g., from error logs stored in Sentry) are redacted to replace user home directories with the `$HOME` literal.
+2.  **Path Redaction**: Any absolute system paths (e.g., in error logs) are redacted to replace user home directories with the `$HOME` literal.
 
 Sources: [src/main.rs:118-124](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L118-L124), [src/privacy.rs:13-28](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/privacy.rs#L13-L28)
 

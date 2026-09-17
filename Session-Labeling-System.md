@@ -133,3 +133,7 @@ The following files were used as context for generating this wiki page:
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `7dcb24a` (main @ 0.1.0)*
+
+### Session Label in the Canonical CSV
+
+The `session_label` is also carried into the canonical CSV export: `CANONICAL_COLUMNS` in `gaming_telemetry::export` appends `session_label` **last** (after the five measurement columns), so a consumer reading the original five columns positionally keeps working while multi-title captures become separable in the CSV replay contract.

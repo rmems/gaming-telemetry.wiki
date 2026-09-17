@@ -100,7 +100,7 @@ The behavior of the loop is governed by environment variables and system signals
 | :--- | :--- | :--- |
 | `POLL_INTERVAL_MS` | `5` | Milliseconds between telemetry samples. |
 | `SESSION_LABEL` | `""` | A string label (e.g., `cp2077`) applied to every row in the dataset. |
-| `SENTRY_AUTH_TOKEN` | `None` | If provided, enables error reporting to Sentry. |
+
 
 Sources: [src/main.rs:276-285](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L276-L285), [src/main.rs:94-111](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L94-L111), [README.md:46-52](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/README.md#L46-L52)
 

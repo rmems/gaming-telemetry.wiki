@@ -103,7 +103,7 @@ The collector is configured primarily through environment variables, facilitatin
 | :--- | :--- | :--- |
 | `SESSION_LABEL` | N/A | Mandatory label for the run (e.g., `kcd2`, `cp2077`). |
 | `POLL_INTERVAL_MS`| `5` | Frequency of sensor polling in milliseconds. |
-| `SENTRY_AUTH_TOKEN`| N/A | DSN for error reporting and telemetry via Sentry. |
+
 
 Sources: [src/main.rs:88-91](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L88-L91), [src/main.rs:256-261](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L256-L261), [src/main.rs:65-68](https://github.com/rmems/gaming-telemetry/blob/ea6dc6dda8b7ab1510758e0d9bb586fe9dfc9ee1/src/main.rs#L65-L68)
 
