@@ -1,5 +1,7 @@
 # gaming-telemetry
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/gaming-telemetry?branch=main)
+
 High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for **RTX 5080** max-settings play sessions). Game-agnostic NVML + Linux sensors → Parquet batches.
 
 | | |
