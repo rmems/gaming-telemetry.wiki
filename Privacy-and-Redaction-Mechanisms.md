@@ -8,7 +8,7 @@ The Privacy and Redaction Mechanisms in the `gaming-telemetry` project are desig
 
 The primary scope of these mechanisms is to sanitize output for error logging and query display. By substituting identifiable path prefixes with generic placeholders like `$HOME`, the project maintains technical transparency for debugging without compromising the privacy of the workstation operator.
 
-Sources: [src/privacy.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L1-L6), [README.md:92-95](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L92-L95)
+Sources: [src/privacy.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L1-L6), [README.md:96-99](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L96-L99)
 
 ## Path Redaction Logic
 
@@ -34,13 +34,13 @@ flowchart TD
     UserComp --> HomeRoot[Structural '/home/&lt;name&gt;' pass at path roots]
     HomeRoot --> Final[Return Redacted String]
 ```
-Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L8-L25)
+Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L8-L25)
 
 ### Personal Path Sanitization
 
 The standard entry point is `redact_personal_path`, the top-level wrapper for all personal data redaction logic: `$HOME` prefix redaction, whole-component `$USER` redaction, and the structural `/home/<name>` pass.
 
-Sources: [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+Sources: [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
 
 ## Data Collection Privacy
 
@@ -51,7 +51,7 @@ Privacy is also enforced by the architectural design of the telemetry collector.
 *   **Hardware Only**: Data is sourced strictly from NVIDIA NVML and Linux `/sys/class/hwmon` or `/sys/class/powercap` interfaces.
 *   **Explicit Labeling**: Session identification is handled via an operator-provided `SESSION_LABEL` rather than derived from game executables or paths.
 
-Sources: [README.md:6-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L6-L12), [src/cpu.rs:77-105](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L77-L105)
+Sources: [README.md:10-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L10-L16), [src/cpu.rs:77-105](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L77-L105)
 
 ## Implementation in Error Reporting
 
@@ -68,7 +68,7 @@ sequenceDiagram
     W->>S: eprintln(Redacted)
 ```
 This sequence illustrates how redaction acts as a filter between internal errors and external reporting.
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:206-211](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L211)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:249-253](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L249-L253)
 
 ### Summary of Redaction Components
 
@@ -78,7 +78,7 @@ Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b265
 | `redact_personal_path` | `&str` | Top-level wrapper for all personal data redaction logic. | `src/privacy.rs` |
 | `sanitize_session_label` | `&str` | Filters session tags to short ASCII alphanumeric identifiers. | `src/main.rs` |
 
-Sources: [src/privacy.rs:18-35](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L18-L35), [src/main.rs:100-106](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L100-L106)
+Sources: [src/privacy.rs:18-35](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L18-L35), [src/main.rs:138-144](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L138-L144)
 
 ## Integration with Error Reporting
 
@@ -86,12 +86,12 @@ Sentry was **removed** from the project. Error tracking is plain stderr with pat
 
 The `export_csv` binary redacts the **whole error chain** at its exit point, because the layers underneath are not ours: polars embeds the absolute path in its own message, and `scan_parquet` is lazy, so a missing or unreadable batch fails at `collect()` — outside every context that had been redacted. Redacting only the contexts authored by this repo would not be enough.
 
-Sources: [src/main.rs:36-50](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L36-L50), [src/main.rs:71-98](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L71-L98), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs:36-88](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L36-L88), [src/main.rs:109-136](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L109-L136), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Conclusion
 The privacy and redaction mechanisms in `gaming-telemetry` prioritize the isolation of hardware telemetry from the user's personal file system. By combining proactive path redaction with a hardware-only data collection strategy, the system ensures that performance data can be shared for SNN training without exposing sensitive workstation identifiers.
 
-Sources: [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
+Sources: [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
 
 
 ## Core Features
@@ -103,15 +103,15 @@ Sources: [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

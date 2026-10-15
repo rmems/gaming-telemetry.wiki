@@ -1,5 +1,7 @@
 # gaming-telemetry
 
+![gaming-telemetry banner](images/banner.jpg)
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/gaming-telemetry?branch=main)
 
 High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for **RTX 5080** max-settings play sessions). Game-agnostic NVML + Linux sensors → Parquet batches.
@@ -7,7 +9,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `6f0071b` |
+| **Tip (main)** | `d4ec48e` |
 | **Repo** | https://github.com/rmems/gaming-telemetry |
 | **Live wiki** | https://github.com/rmems/gaming-telemetry/wiki |
 | **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/gaming-telemetry |
@@ -18,7 +20,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - **Maintained by:** Grok Build: Grok 4.5 (high)
 - **Primary outline source:** Cubic AI Wiki — https://www.cubic.dev/wiki/rmems/gaming-telemetry
 - **Local export used for this mirror:** `rmems-gaming-telemetry-wiki-v1.md` (downloaded from Cubic; intro page [p-intro](https://www.cubic.dev/wiki/rmems/gaming-telemetry?page=p-intro))
-- **Package source of truth:** https://github.com/rmems/gaming-telemetry @ `6f0071b`
+- **Package source of truth:** https://github.com/rmems/gaming-telemetry @ `d4ec48e`
 
 ## Start Here
 
@@ -33,7 +35,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | [Neuromorphic Concept Mapping](Neuromorphic-Concept-Mapping) | |
 | [Polling Loop Design](Polling-Loop-Design) | |
 | [Session Manifest and Timing Quality](Session-Manifest) | `session_manifest.json` sidecar, stale-temp sweep, timing percentiles |
-| [CI and Quality](CI-and-Quality) | GitHub Actions jobs, MSRV pin guard, DeepSource analyzers |
+| [CI and Quality](CI-and-Quality) | GitHub Actions jobs, MSRV pin guard, coverage, CodeRabbit, agent setup |
 | [Privacy and Redaction Mechanisms](Privacy-and-Redaction-Mechanisms) | |
 | [NVML GPU Sensor Polling](NVML-GPU-Sensor-Polling) | |
 | [NVML GPU Sensor Polling (Part 2)](NVML-GPU-Sensor-Polling-Part-2) | |
@@ -82,7 +84,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 
 ## Sources
 
-- Package: https://github.com/rmems/gaming-telemetry @ `6f0071b`
+- Package: https://github.com/rmems/gaming-telemetry @ `d4ec48e`
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/gaming-telemetry
 - Local dump: `rmems-gaming-telemetry-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
@@ -91,5 +93,5 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 ---
 
 *Last updated: 2026-09-16*
-*Refreshed by: KAI (Muse) — repo state verified against main @ 6f0071b*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Refreshed by: Wiki Keeper (Grok Bot) — repo state verified against main @ d4ec48e (2026-10-15)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

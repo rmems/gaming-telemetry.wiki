@@ -11,7 +11,7 @@
 
 The Query Helper Utility is an optional tool within the `gaming-telemetry` project designed to facilitate data analysis of captured hardware metrics. It leverages DuckDB to provide a mechanism for querying high-frequency GPU and CPU telemetry data stored in Parquet batches. This utility serves as a bridge between the raw neuromorphic data collection and the analysis required for Spiking Neural Network (SNN) training.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [README.md:73-75](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L73-L75)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16), [README.md:77-79](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L77-L79)
 
 ## Architecture and Integration
 
@@ -50,7 +50,7 @@ flowchart TD
     PQ -- "Source Data" --> EX
 ```
 The diagram shows how the collector (main.rs) aggregates hardware data and writes it to Parquet, which then serves as the input for the Query Helper.
-Sources: [src/main.rs:200-240](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L200-L240), [src/cpu.rs:35-45](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L35-L45), [README.md:80-85](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L80-L85), [Cargo.toml:15-18](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L15-L18)
+Sources: [src/main.rs:238-282](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L238-L282), [src/cpu.rs:35-45](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L35-L45), [README.md:84-89](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L84-L89), [Cargo.toml:15-18](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml#L15-L18)
 
 ## Data Schema for Queries
 
@@ -69,7 +69,7 @@ Queries performed via the utility target the `gpu_telemetry_v2` schema. This sch
 | `cpu_tctl_c` | `f32` | CPU Tctl (Package) temperature |
 | `cpu_package_power_w` | `f32` | CPU power calculated via RAPL energy deltas |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [README.md:31-41](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L31-L41), [src/cpu.rs:88-105](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L88-L105)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [README.md:35-45](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L35-L45), [src/cpu.rs:88-105](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L88-L105)
 
 ## Usage and Operations
 
@@ -78,7 +78,7 @@ The Query Helper is executed as a separate binary target within the Rust workspa
 ```bash
 cargo run --bin query -- "$SESSION_DIR/gpu_telemetry_v2_batch_1.parquet"
 ```
-Sources: [README.md:73-75](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L73-L75)
+Sources: [README.md:77-79](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L77-L79)
 
 ### Path Redaction in Query Output
 To ensure privacy when displaying query results or error logs, the utility utilizes a redaction helper. This prevents absolute home directory paths from being leaked in the console output.
@@ -89,7 +89,7 @@ pub fn redact_personal_path(path: &str) -> String {
     redacted
 }
 ```
-Sources: [src/privacy.rs:22-27](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L22-L27)
+Sources: [src/privacy.rs:22-27](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L22-L27)
 
 ## Dependencies
 The Query Helper relies on the following key dependencies defined in the project configuration:
@@ -97,12 +97,12 @@ The Query Helper relies on the following key dependencies defined in the project
 *   **polars**: Version 0.46 with `parquet` and `lazy` features for data frame handling.
 *   **anyhow**: For flexible error reporting during query execution.
 
-Sources: [Cargo.toml:12-18](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L12-L18)
+Sources: [Cargo.toml:12-18](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml#L12-L18)
 
 ## Summary
 The Query Helper Utility provides a technical interface for developers to inspect the high-frequency telemetry data required for SNN training. By utilizing DuckDB and Polars, it allows for complex SQL-based analysis of the neuromorphic signal batches captured during gaming sessions, while maintaining privacy through path redaction.
 
-Sources: [README.md:5-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L5-L10), [src/privacy.rs:1-5](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L1-L5)
+Sources: [README.md:9-14](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L9-L14), [src/privacy.rs:1-5](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L1-L5)
 
 
 ## Model Integration
@@ -114,15 +114,15 @@ Sources: [README.md:5-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

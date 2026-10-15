@@ -6,11 +6,11 @@
 
 NVML GPU Sensor Polling is a core feature of the Gaming Telemetry project designed to capture high-frequency hardware metrics for neuromorphic and Spiking Neural Network (SNN) training. The system interfaces with the NVIDIA Management Library (NVML) to collect granular data on GPU state—such as power usage, clock speeds, and thermal throttling—mapping these hardware signals to concepts like "excitatory" or "inhibitory" inputs for AI models.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [src/main.rs:206-208](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L206-L208)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16), [src/main.rs:249-250](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L249-L250)
 
 The polling system is implemented in Rust and runs as an asynchronous task, sampling hardware every 5 milliseconds by default. It is engineered to be game-agnostic, focusing solely on hardware telemetry without interacting with game files or overlays, and writes captured data into Parquet batches for efficient storage and later analysis.
 
-Sources: [README.md:15-18](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L15-L18), [src/main.rs:210-215](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L210-L215)
+Sources: [README.md:19-22](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L19-L22), [src/main.rs:252-256](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L252-L256)
 
 ## System Architecture
 
@@ -35,7 +35,7 @@ flowchart TD
     J --> K[Wait for In-flight Writes]
 ```
 This diagram illustrates the high-frequency sampling loop and the asynchronous hand-off for data persistence.
-Sources: [src/main.rs:269-323](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L269-L323)
+Sources: [src/main.rs:311-365](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L311-L365)
 
 ### Sensor Integration Components
 
@@ -47,14 +47,14 @@ The system integrates multiple hardware interfaces to provide a comprehensive te
 | **CPU (k10temp)** | `/sys/class/hwmon` | Tctl temperature, CCD1/CCD2 temperatures. |
 | **CPU (Powercap)** | `/sys/class/powercap` | RAPL energy counters used to calculate Package Power (W) via time-delta. |
 
-Sources: [src/main.rs:100-116](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L100-L116), [src/cpu.rs:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L1-L12), [src/cpu.rs:101-128](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L101-L128)
+Sources: [src/main.rs:138-154](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L138-L154), [src/cpu.rs:1-12](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L1-L12), [src/cpu.rs:101-128](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L101-L128)
 
 ## Data Management and Storage
 
 ### The GpuSample Structure
 Every poll result is stored in a `GpuSample` struct. This structure contains all necessary fields for neuromorphic training, including a `session_label` to identify the specific workload (e.g., `kcd2`, `cp2077`).
 
-Sources: [src/main.rs:100-120](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L100-L120)
+Sources: [src/main.rs:138-158](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L138-L158)
 
 ### Asynchronous Parquet Writing
 To maintain a strict 5ms polling interval without jitter caused by disk I/O, the system uses a batching strategy:
@@ -62,7 +62,7 @@ To maintain a strict 5ms polling interval without jitter caused by disk I/O, the
 2.  **Backpressure**: The system allows a maximum of 2 `MAX_IN_FLIGHT_WRITES`. If writes are slower than the data generation, the loop will wait for a write to finish before continuing.
 3.  **Persistence**: Data is converted into a Polars DataFrame and saved as a Parquet file named `gpu_telemetry_v2_batch_N.parquet`.
 
-Sources: [src/main.rs:118-120](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L118-L120), [src/main.rs:136-173](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L136-L173), [src/main.rs:215-230](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L215-L230)
+Sources: [src/main.rs:156-158](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L156-L158), [src/main.rs:174-211](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L174-L211), [src/main.rs:258-272](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L258-L272)
 
 ## Implementation Details
 
@@ -80,12 +80,12 @@ sequenceDiagram
     Note over C: power = delta / elapsed_time
     C-->>M: return (temp, power_w)
 ```
-Sources: [src/cpu.rs:71-92](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L71-L92)
+Sources: [src/cpu.rs:71-92](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L71-L92)
 
 ### Privacy and Path Redaction
 Since telemetry logs may contain file paths (e.g., in error messages), the system includes a privacy module. It redacts the user's `$HOME` directory path to prevent personal information from being captured in logs.
 
-Sources: [src/privacy.rs:10-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L10-L25), [src/main.rs:153-155](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L153-L155)
+Sources: [src/privacy.rs:10-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L10-L25), [src/main.rs:191-193](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L191-L193)
 
 ## Configuration
 
@@ -97,13 +97,13 @@ The polling behavior is primarily controlled through environment variables.
 | `POLL_INTERVAL_MS` | `5` | The frequency at which sensors are polled. |
 | `AGENTOS_GIT_SHA` | "unknown" | Git SHA recorded in the session manifest (falls back to the build.rs-embedded SHA, then `unknown`). |
 
-Sources: [src/main.rs:17-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L17-L25), [src/main.rs:88-91](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L88-L91), [src/main.rs:210-215](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L210-L215)
+Sources: [src/main.rs:17-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L17-L25), [src/main.rs:126-129](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L126-L129), [src/main.rs:252-256](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L252-L256)
 
 ## Conclusion
 
 The NVML GPU Sensor Polling system provides a high-fidelity telemetry stream by combining direct hardware access with efficient asynchronous processing. By capturing detailed GPU and CPU metrics at sub-10ms intervals, it enables the creation of datasets that accurately reflect the "nervous system" of high-performance compute workloads.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [src/main.rs:378](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L378)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16), [src/main.rs:427](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L427)
 
 ### CPU Hardware Monitoring
 
@@ -112,15 +112,15 @@ Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

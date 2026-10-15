@@ -8,7 +8,7 @@ The gaming-telemetry collector is designed to be **game-agnostic**, meaning it d
 
 When adding a "new game" to the dataset, the process is primarily an operational task. The operator selects a unique label, ensures the game is running at the desired fidelity (typically "Max Settings"), and executes the collector. This approach ensures that the telemetry remains focused on the hardware's "nervous system"—capturing excitatory and inhibitory signals like power spikes and thermal throttling—without needing to track the game's internal state.
 
-Sources: [README.md:5-20](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L5-L20), [README.md:100-105](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L100-L105)
+Sources: [README.md:9-24](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L9-L24), [README.md:104-109](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L104-L109)
 
 ## Label Management and Resolution
 
@@ -28,7 +28,7 @@ flowchart TD
     Truncate --> Final[Assign to session_label column]
 ```
 The flow above illustrates how the `SESSION_LABEL` is processed before being embedded into the telemetry stream.
-Sources: [src/main.rs:113-140](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L113-L140), [src/main.rs:374-400](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L374-L400)
+Sources: [src/main.rs:151-178](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L151-L178), [src/main.rs:423-449](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L423-L449)
 
 ### Sanitization Rules
 
@@ -37,7 +37,7 @@ To maintain clean data and avoid issues during file export or database queries, 
 *   **Length**: Labels are truncated to a maximum of 64 characters.
 *   **Security**: The system intentionally avoids reading CLI arguments for labels in production to reduce the attack surface.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Operational Workflow for New Titles
 
@@ -56,7 +56,7 @@ Since the collector does not verify game installs, the operator must follow a ma
 | Resident Evil 2 Remake | `re2r` | Max settings |
 | Cyberpunk 2077 | `cp2077` | Max settings |
 
-Sources: [README.md:42-65](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L42-L65), [README.md:110-118](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L110-L118)
+Sources: [README.md:46-69](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L46-L69), [README.md:114-122](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L114-L122)
 
 ### Data Flow for New Labels
 
@@ -77,7 +77,7 @@ sequenceDiagram
     Note right of CSV: 6-column canonical schema (session_label last)
 ```
 This diagram depicts the lifecycle of telemetry data from the initial labeling by an operator to the final CSV export used for SNN training.
-Sources: [README.md:85-98](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L85-L98), [src/main.rs:275-350](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L275-L350)
+Sources: [README.md:89-102](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L89-L102), [src/main.rs:317-392](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L317-L392)
 
 ## Telemetry Schema with Labels
 
@@ -90,7 +90,7 @@ The `GpuSample` struct captures the following fields for every poll interval:
 *   **`session_label`**: The sanitized string identifying the game/session.
 *   **Hardware Metrics**: Power (mW), Temperature (C), Clocks (MHz), PCIe throughput, and CPU metrics (Tctl, CCD temps, Package Power).
 
-Sources: [src/main.rs:142-166](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L142-L166), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs:180-204](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L180-L204), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ### Parquet Column Mapping
 
@@ -101,7 +101,7 @@ Sources: [src/main.rs:142-166](https://github.com/rmems/gaming-telemetry/blob/6f
 | `cpu_tctl_c` | `sample.cpu_tctl_c` | CPU Tctl temperature from k10temp |
 | `throttle_reasons_bitmask`| `sample.throttle_reasons` | Bitmask of GPU performance limiters |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/cpu.rs:50-65](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L50-L65)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/cpu.rs:50-65](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L50-L65)
 
 ## Conclusion
 
@@ -114,15 +114,15 @@ Adding new games to the `gaming-telemetry` project is a straightforward process 
 
 The following files were used as context for generating this wiki page:
 
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

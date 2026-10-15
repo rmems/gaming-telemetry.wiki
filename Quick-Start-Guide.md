@@ -4,11 +4,11 @@
 
 Gaming Telemetry is a high-frequency neuromorphic data collector designed for Spiking Neural Network (SNN) training. It captures high-resolution hardware signals from NVIDIA GPUs and Linux-based CPUs to simulate an artificial "nervous system," mapping compute loads, power spikes, and thermal throttling into Parquet batches for later analysis.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16)
 
 The system is game-agnostic and functions by polling NVIDIA NVML and Linux `hwmon`/`powercap` sensors. It is optimized for high-end workstations (e.g., RTX 5080) and records metrics such as PCIe throughput, fan speeds, VRAM allocation, and CPU package power without requiring game-specific integrations.
 
-Sources: [README.md:4-20](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L4-L20), [src/main.rs:250-280](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L250-L280)
+Sources: [README.md:8-24](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L8-L24), [src/main.rs:292-322](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L292-L322)
 
 ## Setup and Prerequisites
 
@@ -17,7 +17,7 @@ Before running the collector, ensure the environment meets the following require
 *   **Hardware**: NVIDIA GPU with NVML support (RTX 50-series preferred) and a CPU supported by `k10temp` (AMD) or `intel-rapl` drivers.
 *   **Build Tools**: Rust toolchain (Cargo) installed.
 
-Sources: [README.md:29-33](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L29-L33), [src/cpu.rs:88-110](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L88-L110)
+Sources: [README.md:33-37](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L33-L37), [src/cpu.rs:88-110](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L88-L110)
 
 ### Configuration Options
 
@@ -30,7 +30,7 @@ The collector's behavior is primarily managed through environment variables rath
 
 | `AGENTOS_GIT_SHA` | Manual override for the Git SHA in telemetry metadata. | Local Git HEAD |
 
-Sources: [README.md:44-52](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L44-L52), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:199-209](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L199-L209)
+Sources: [README.md:48-56](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L48-L56), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:237-251](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L237-L251)
 
 ## Core Architecture and Data Flow
 
@@ -51,7 +51,7 @@ flowchart TD
 ```
 The collector uses a `BUFFER_SIZE` of 2000 samples (~10 seconds at default 5ms intervals) to minimize disk writes.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:260-315](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L315)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:302-357](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L302-L357)
 
 ### Data Structures
 
@@ -80,14 +80,14 @@ struct GpuSample {
     cpu_package_power_w: f32,
 }
 ```
-Sources: [src/main.rs:118-137](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L118-L137)
+Sources: [src/main.rs:156-175](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L156-L175)
 
 ## Telemetry Collection Modules
 
 ### GPU Monitoring (NVML)
 The collector uses the `nvml-wrapper` crate to interface with the NVIDIA Management Library. It specifically targets the first GPU (index 0) and captures excitatory signals like PCIe floods and inhibitory signals like thermal throttle bitmasks.
 
-Sources: [src/main.rs:111-112](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L111-L112), [src/main.rs:266-279](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L266-L279), [Cargo.toml:30](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L30)
+Sources: [src/main.rs:149-150](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L149-L150), [src/main.rs:308-321](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L308-L321), [Cargo.toml:30](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml#L30)
 
 ### CPU Monitoring (Linux Sysfs)
 The `CpuMonitor` module discovers system paths for temperature and energy counters via `/sys/class/hwmon` and `/sys/class/powercap`.
@@ -100,12 +100,12 @@ graph TD
     RAPL --> Energy[Read energy_uj]
     Energy --> Calc[Calculate Watts via Time-Delta]
 ```
-Sources: [src/cpu.rs:18-35](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L18-L35), [src/cpu.rs:88-112](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L88-L112)
+Sources: [src/cpu.rs:18-35](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L18-L35), [src/cpu.rs:88-112](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L88-L112)
 
 *   **Temperature**: Reads `temp1_input` (Tctl), `temp3_input` (CCD1), and `temp4_input` (CCD2).
 *   **Power**: Discovers energy counters at `/sys/class/powercap/amd-energy:0/energy_uj` or Intel equivalents and calculates wattage based on the microjoule delta between polls.
 
-Sources: [src/cpu.rs:45-66](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L45-L66), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [src/cpu.rs:45-66](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L45-L66), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ## Running a Session
 
@@ -117,12 +117,12 @@ SESSION_DIR="neuromorphic_data/kcd2_${TS}"
 mkdir -p "$SESSION_DIR" && cd "$SESSION_DIR"
 SESSION_LABEL=kcd2 cargo run --release --bin gaming-telemetry
 ```
-Sources: [README.md:37-43](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L37-L43)
+Sources: [README.md:41-47](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L41-L47)
 
 ### Privacy and Redaction
 The application includes a privacy module (`src/privacy.rs`) that automatically redacts absolute home paths in error logs and telemetry metadata, replacing the user's home directory path with the literal string `$HOME`.
 
-Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L8-L25)
+Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L8-L25)
 
 ## Data Export
 
@@ -133,12 +133,12 @@ cargo run --bin export_csv -- "$SESSION_DIR/gpu_telemetry_v2_batch_1.parquet" ca
 ```
 The CSV header includes: `timestamp_ms`, `gpu_temp_c`, `gpu_power_w`, `cpu_tctl_c`, and `cpu_package_power_w`.
 
-Sources: [README.md:61-68](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L61-L68)
+Sources: [README.md:65-72](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L65-L72)
 
 ## Summary
 Gaming Telemetry provides a streamlined, game-agnostic pipeline for capturing high-frequency hardware signals. By utilizing Rust's asynchronous task management and Polars for efficient Parquet storage, it ensures low-overhead data collection suitable for training complex neural models on real-world gaming workloads.
 
-Sources: [README.md:4-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L4-L15), [src/main.rs:260-320](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L320)
+Sources: [README.md:8-19](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L8-L19), [src/main.rs:302-362](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L302-L362)
 
 ### Operator Checklist & Games
 
@@ -147,11 +147,11 @@ Sources: [README.md:4-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 </details>
 
@@ -159,4 +159,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

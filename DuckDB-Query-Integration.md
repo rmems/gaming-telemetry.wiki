@@ -15,7 +15,7 @@ The DuckDB Query Integration in the Gaming Telemetry project serves as an option
 
 The integration leverages DuckDB's native ability to scan Parquet files directly, allowing developers and data scientists to perform ad-hoc analysis on the recorded "nervous system" signals of the workstation, such as power spikes, thermal throttling, and PCIe throughput.
 
-Sources: [README.md:3-8](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L8), [README.md:83-85](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L83-L85), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L12), [README.md:87-89](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L87-L89), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 ## Architecture and Data Flow
 
@@ -44,7 +44,7 @@ flowchart TD
 ```
 The diagram shows the transition from real-time hardware polling to persistent storage and subsequent SQL analysis.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:253-280](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L253-L280), [README.md:284-285](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L284-L285), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:295-322](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L295-L322), [README.md:288-289](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L288-L289), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ## Implementation Details
 
@@ -56,7 +56,7 @@ The integration is supported by specific dependencies in the Rust environment, p
 | `duckdb` | 1.1 | `polars`, `bundled` | Executes SQL on Polars-compatible Parquet data |
 | `polars` | 0.46 | `parquet`, `lazy` | Manages the schema and writes the batch files |
 
-Sources: [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+Sources: [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 ### Data Schema for Queries
 DuckDB queries target the `gpu_telemetry_v2_batch_N.parquet` files. The schema includes both GPU and CPU metrics, as well as a `session_label` used for grouping multi-title training mixes.
@@ -69,7 +69,7 @@ DuckDB queries target the `gpu_telemetry_v2_batch_N.parquet` files. The schema i
 | `cpu_package_power_w` | `Float32` | Calculated CPU package power in Watts |
 | `throttle_reasons_bitmask` | `UInt64` | Bitmask of NVIDIA performance throttle reasons |
 
-Sources: [src/main.rs:158-177](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L158-L177), [README.md:297-299](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L297-L299)
+Sources: [src/main.rs:196-215](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L196-L215), [README.md:301-303](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L301-L303)
 
 ### Query Execution
 The query helper is invoked via the CLI, pointing to specific batch files. This allows for immediate verification of the captured data.
@@ -82,7 +82,7 @@ cargo run --bin query -- "$SESSION_DIR/gpu_telemetry_v2_batch_1.parquet"
 
 The system ensures that paths displayed during query errors or results are redacted for privacy using the `privacy` module to prevent leaking absolute home directory paths.
 
-Sources: [README.md:83-85](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L83-L85), [src/privacy.rs:17-23](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L17-L23), [src/main.rs:160-164](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L160-L164)
+Sources: [README.md:87-89](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L87-L89), [src/privacy.rs:17-23](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L17-L23), [src/main.rs:198-202](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L198-L202)
 
 ## Sequence of Operations
 
@@ -107,7 +107,7 @@ sequenceDiagram
 ```
 This diagram represents the execution flow of the `query` binary as it interfaces with DuckDB to process local Parquet batches.
 
-Sources: [README.md:83-85](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L83-L85), [src/main.rs:179-182](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L179-L182), [src/privacy.rs:202-206](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L202-L206)
+Sources: [README.md:87-89](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L87-L89), [src/main.rs:217-220](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L217-L220), [src/privacy.rs:202-206](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L202-L206)
 
 ## Conclusion
 DuckDB Query Integration provides a high-performance, SQL-compliant interface for the Gaming Telemetry project. By leveraging the project's Parquet-based storage architecture, it allows for sophisticated data analysis of CPU and GPU metrics while maintaining the performance and privacy standards required for neuromorphic data collection.
@@ -122,15 +122,15 @@ DuckDB Query Integration provides a high-performance, SQL-compliant interface fo
 
 The following files were used as context for generating this wiki page:
 
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

@@ -4,7 +4,7 @@
 
 The Workstation Setup for the Gaming Telemetry project focuses on high-frequency data collection optimized for NVIDIA RTX 50-series GPUs (specifically the **RTX 5080**) and Linux-based systems. The system acts as a neuromorphic data collector, gathering GPU and CPU signals to map an artificial "nervous system" for Spiking Neural Network (SNN) training. It captures hardware metrics such as power spikes, clock speeds, and thermal throttle bitmasks while remaining game-agnostic.
 
-Sources: [README.md:3-8](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L8), [README.md:44-45](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L44-L45)
+Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L12), [README.md:48-49](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L48-L49)
 
 ## System Prerequisites and Environment
 
@@ -16,7 +16,7 @@ The collector is designed to run on Linux (developed on Fedora) and requires NVI
 *   **Build System**: Rust / Cargo.
 *   **Kernel Interfaces**: Access to `/sys/class/hwmon` (k10temp) and `/sys/class/powercap` (RAPL) for CPU monitoring.
 
-Sources: [README.md:43-46](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L43-L46), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [README.md:47-50](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L47-L50), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ## Data Collection Architecture
 
@@ -54,7 +54,7 @@ flowchart TD
     PARQ -->|Async Write| Disk[Parquet Files]
 ```
 The diagram shows how the collector pulls data from various hardware interfaces into a buffered polling loop before writing to disk.
-Sources: [src/main.rs:240-265](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L240-L265), [src/cpu.rs:32-40](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L32-L40)
+Sources: [src/main.rs:282-307](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L282-L307), [src/cpu.rs:32-40](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L32-L40)
 
 ## Configuration and Session Management
 
@@ -68,12 +68,12 @@ Workstation setup involves defining session labels and polling intervals via env
 | `POLL_INTERVAL_MS` | Integer | 5 | Frequency of hardware sensor polling in milliseconds. |
 
 
-Sources: [src/main.rs:107-111](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L107-L111), [src/main.rs:200-204](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L200-L204), [README.md:58-65](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L58-L65)
+Sources: [src/main.rs:145-149](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L145-L149), [src/main.rs:238-246](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L238-L246), [README.md:62-69](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L62-L69)
 
 ### Session Labeling Logic
 Labels are sanitized to include only alphanumeric characters, underscores, dashes, or dots, with a maximum length of 64 characters. If multiple labels are provided, the system prioritizes CLI-style inputs (in tests) over environment variables.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## GPU Telemetry Implementation
 
@@ -84,7 +84,7 @@ The collector targets the first available GPU (index 0) and captures a wide arra
 *   **Inhibitory Signals**: Thermal and power throttle bitmasks (retrieved via `current_throttle_reasons`).
 *   **State Signals**: Fan speed percentage and VRAM (Memory) allocation jumps.
 
-Sources: [README.md:10-14](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L10-L14), [src/main.rs:271-286](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L286)
+Sources: [README.md:14-18](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L14-L18), [src/main.rs:313-328](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L313-L328)
 
 ## CPU Telemetry Integration
 
@@ -109,7 +109,7 @@ sequenceDiagram
     end
 ```
 The sequence diagram illustrates the discovery and periodic polling of CPU metrics via the Linux filesystem.
-Sources: [src/cpu.rs:22-54](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L22-L54), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [src/cpu.rs:22-54](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L22-L54), [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ## Data Storage and Safety
 
@@ -120,7 +120,7 @@ Telemetry data is stored in Parquet format using the `polars` library. The syste
 *   **Concurrency**: A maximum of 2 in-flight async Parquet writes are allowed to provide backpressure and prevent unbounded memory usage if disk I/O is slow.
 *   **Privacy**: Personal paths (like `$HOME`) are automatically redacted from logs and errors.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/privacy.rs:21-30](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L21-L30)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/privacy.rs:21-30](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L21-L30)
 
 ### Parquet Schema (v2)
 | Column | Type | Unit/Notes |
@@ -132,12 +132,12 @@ Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b265
 | `pcie_rx_kbps` | u32 | Kilobits per second |
 | `cpu_package_power_w`| f32 | Watts |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Conclusion
 The RTX 5080 workstation setup for Gaming Telemetry is a specialized environment designed for high-fidelity hardware observation. By leveraging NVML and Linux-specific CPU sensors, the system provides the granular data required for training neuromorphic models, ensuring that all compute-intensive signals are captured with minimal overhead and high technical accuracy.
 
-Sources: [README.md:3-8](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L8), [src/main.rs:320-330](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L320-L330)
+Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L12), [src/main.rs:362-372](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L362-L372)
 
 ### Troubleshooting Collection Issues
 
@@ -146,15 +146,15 @@ Sources: [README.md:3-8](https://github.com/rmems/gaming-telemetry/blob/6f0071b2
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

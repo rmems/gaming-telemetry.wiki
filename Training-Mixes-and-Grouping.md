@@ -5,7 +5,7 @@
 Training Mixes and Grouping in the `gaming-telemetry` project refers to the systematic categorization and organization of high-frequency hardware telemetry data for Spiking Neural Network (SNN) training. By utilizing session labels and dedicated directory structures, the system enables the creation of multi-title datasets where compute loads from different games are captured as distinct, labeled sequences.
 
 The collector is game-agnostic and relies on an operator-driven checklist to define labels for various gaming titles. These labels are embedded into every row of the Parquet batches, allowing downstream training pipelines to group data by title or specific play sessions for multi-title training mixes.
-Sources: [README.md:3-13](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L13), [README.md:285-286](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L285-L286)
+Sources: [README.md:3-17](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L17), [README.md:289-290](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L289-L290)
 
 ## Session Labeling Logic
 
@@ -17,11 +17,11 @@ The system resolves the session label from multiple sources, prioritizing explic
 2.  **Unit Test Parameter**: A CLI-style parameter used exclusively for testing sanitization logic.
 3.  **Fallback**: If no label is provided, it defaults to an empty string.
 
-Sources: [src/main.rs:113-134](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L113-L134)
+Sources: [src/main.rs:151-172](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L151-L172)
 
 ### Sanitization Constraints
 To prevent security issues such as path injection or shell exploits, the label is strictly sanitized. The logic filters the input to allow only ASCII alphanumeric characters and a specific set of symbols (`_`, `-`, `.`). Labels are also truncated to a maximum length of 64 characters.
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:260-285](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L285)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:302-327](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L302-L327)
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
     FinalLabel --> GpuSample[GpuSample Struct]
 ```
 The diagram shows the flow of a raw label string from the environment through sanitization filters before being assigned to the telemetry sample structure.
-Sources: [src/main.rs:105-134](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L105-L134)
+Sources: [src/main.rs:143-172](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L143-L172)
 
 ## Data Structure and Grouping
 
@@ -48,7 +48,7 @@ Telemetry is captured into a `GpuSample` struct, which includes both the `sessio
 | `pstate` | `UInt32` | GPU Performance state. |
 | `throttle_reasons_bitmask` | `UInt64` | GPU performance limiters (thermal/power). |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/cpu.rs:77-101](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L77-L101)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/cpu.rs:77-101](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L77-L101)
 
 ### Directory-Based Organization
 Operators are encouraged to use a per-session directory structure to prevent data overwrites and facilitate grouping by folder. A typical capture workflow involves creating a directory named after the game and a timestamp.
@@ -59,7 +59,7 @@ SESSION_DIR="neuromorphic_data/kcd2_${TS}"
 mkdir -p "$SESSION_DIR"
 SESSION_LABEL=kcd2 cargo run --release
 ```
-Sources: [README.md:38-55](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L38-L55)
+Sources: [README.md:42-59](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L42-L59)
 
 ## Multi-Title Mix Architecture
 
@@ -82,21 +82,21 @@ graph TD
     Mix --> SNN[SNN Training Pipeline]
 ```
 This architecture allows the neuromorphic model to learn how different compute workloads (e.g., *Cyberpunk 2077* vs *Resident Evil 2*) affect hardware state/momentum.
-Sources: [README.md:6-13](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L6-L13), [README.md:285-286](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L285-L286)
+Sources: [README.md:10-17](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L10-L17), [README.md:289-290](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L289-L290)
 
 ## Implementation Details
 
 ### Batching and Flushing
 Telemetry is collected at a default 5ms interval (`POLL_INTERVAL_MS`). Samples are buffered (default `BUFFER_SIZE = 2000`) before being written as a batch to a Parquet file. Each batch file includes the `session_label` for every record to ensure the group identity is preserved even if files are moved.
-Sources: [src/main.rs:161-163](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L161-L163), [src/main.rs:215-225](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L215-L225)
+Sources: [src/main.rs:199-201](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L199-L201), [src/main.rs:258-267](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L258-L267)
 
 ### Source Privacy in Logs
 When errors occur during the writing or grouping process, file paths are redacted to protect user privacy. The `privacy::redact_home` / `redact_personal_path` functions replace absolute home directory paths with `$HOME` (and login-name components with `$USER`) in log output.
-Sources: [src/privacy.rs:18-24](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L18-L24), [src/main.rs:242-246](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L242-L246)
+Sources: [src/privacy.rs:18-24](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L18-L24), [src/main.rs:284-288](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L284-L288)
 
 ## Summary
 Training Mixes & Grouping in `gaming-telemetry` provides a structured approach to hardware signal collection. By combining environment-based `session_label` resolution with high-frequency polling and Parquet batching, the system generates organized datasets suitable for teaching neuromorphic models the relationship between game workloads and GPU/CPU telemetry.
-Sources: [README.md:285-286](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L285-L286), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [README.md:289-290](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L289-L290), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 
 ## Deployment & Infrastructure
@@ -108,15 +108,15 @@ Sources: [README.md:285-286](https://github.com/rmems/gaming-telemetry/blob/6f00
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

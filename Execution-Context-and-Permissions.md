@@ -6,7 +6,7 @@ The Execution Context & Permissions within the Gaming Telemetry project define h
 
 The execution environment relies on environment variables for configuration (such as `SESSION_LABEL` and `POLL_INTERVAL_MS`) and utilizes specific file system paths for hardware telemetry. Privacy is maintained through path redaction utilities that ensure sensitive information, like home directory paths, is not leaked in error logs or telemetry metadata.
 
-Sources: [README.md:3-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L12), [src/privacy.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L1-L6), [src/main.rs:199-209](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L199-L209)
+Sources: [README.md:3-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L16), [src/privacy.rs:1-6](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L1-L6), [src/main.rs:237-251](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L237-L251)
 
 ## Hardware Interface Access
 
@@ -15,7 +15,7 @@ The application requires permissions to access specific hardware monitoring inte
 ### NVIDIA NVML Context
 The collector initializes an NVML (NVIDIA Management Library) context to interface with the GPU. It specifically targets the first available GPU (index 0) to retrieve power usage, temperatures, clock speeds, and memory utilization.
 
-Sources: [src/main.rs:111-112](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L111-L112), [src/main.rs:268-283](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L268-L283), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+Sources: [src/main.rs:149-150](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L149-L150), [src/main.rs:310-325](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L310-L325), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 ### CPU Monitoring Context
 CPU telemetry is gathered via the `k10temp` (hwmon) driver and RAPL energy counters located in the `/sys` filesystem. The application performs path discovery within `/sys/class/hwmon` to find relevant sensor nodes.
@@ -32,7 +32,7 @@ flowchart TD
     StorePath --> InitEnergy[Read Initial Energy]
 ```
 The diagram shows the sequence of filesystem discovery required for CPU telemetry.
-Sources: [src/cpu.rs:65-98](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L65-L98), [src/cpu.rs:14-30](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L14-L30)
+Sources: [src/cpu.rs:65-98](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L65-L98), [src/cpu.rs:14-30](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L14-L30)
 
 ## Environmental Configuration & Session Identification
 
@@ -46,12 +46,12 @@ The execution context is heavily influenced by environment variables, which dete
 | `AGENTOS_GIT_SHA` | Build identity | Git SHA recorded in the session manifest; falls back to the build.rs-embedded SHA, then `unknown`. |
 
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:199-204](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L199-L204), [src/main.rs:12-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L12-L25), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:237-246](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L237-L246), [src/main.rs:12-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L12-L25), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ### Session Label Sanitization
 To prevent injection attacks or invalid filenames, labels are filtered to include only alphanumeric characters, underscores, dashes, and dots, with a maximum length of 64 characters.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Data Persistence Context
 
@@ -79,7 +79,7 @@ sequenceDiagram
     JS->>Disk: Write .parquet file
 ```
 The diagram illustrates the backpressure mechanism used during data persistence.
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:215-230](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L215-L230), [src/main.rs:322-337](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L322-L337)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:258-272](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L258-L272), [src/main.rs:364-379](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L364-L379)
 
 ## Privacy & Redaction Boundaries
 
@@ -96,7 +96,7 @@ pub fn redact_home(text: &str) -> String {
     text.to_string()
 }
 ```
-Sources: [src/privacy.rs:13-20](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L13-L20), [README.md:120-125](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L120-L125)
+Sources: [src/privacy.rs:13-20](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L13-L20), [README.md:124-129](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L124-L129)
 
 ## Shutdown & Signal Handling
 
@@ -107,7 +107,11 @@ The application context includes a graceful shutdown procedure triggered by `SIG
 3.  **Drain In-Flight:** The system waits for all pending async disk writes to complete.
 4.  **Error Check:** If any Parquet writes failed during the session, the process exits with an error status.
 
-Sources: [src/main.rs:232-240](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L232-L240), [src/main.rs:339-348](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L339-L348), [src/main.rs:205-212](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L205-L212)
+The collector registers **one** shutdown receiver (`ShutdownSignal`) before it publishes the session manifest and keeps it alive for the whole run. On Unix it listens for `SIGINT`; on Windows it uses Tokio's Ctrl+C stream. The same receiver is passed into the write-backpressure wait (`reclaim_in_flight`), so a Ctrl+C that lands between two backpressure waits is still seen on the next wait instead of being lost. If the signal stream itself closes, the collector treats that as an error rather than a shutdown. A child-process test (`sigint_between_backpressure_waits_is_not_lost`) covers this.
+
+Sources: [src/main.rs:46-82](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L46-L82), [src/main.rs:237-259](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L237-L259), [src/main.rs:398-404](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L398-L404)
+
+Sources: [src/main.rs:274-282](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L274-L282), [src/main.rs:381-390](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L381-L390), [src/main.rs:247-254](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L247-L254)
 
 The Gaming Telemetry system operates as a low-level hardware observer. Its execution context is defined by direct access to `/sys` and NVML, constrained by environment-based configuration, and protected by privacy-focused path redaction logic. The architecture ensures high-frequency data collection remains stable through asynchronous write management and explicit backpressure.
 
@@ -118,11 +122,11 @@ The Gaming Telemetry system operates as a low-level hardware observer. Its execu
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 </details>
 
@@ -130,4 +134,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

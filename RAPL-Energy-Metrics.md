@@ -4,7 +4,7 @@
 
 The **RAPL Energy Metrics** system in the `gaming-telemetry` project is responsible for capturing high-frequency CPU power consumption and thermal data from Linux-based systems. It utilizes the Running Average Power Limit (RAPL) interface via the Linux `powercap` framework to calculate real-time wattage by measuring energy deltas over specific time intervals. This data serves as a critical component of the "excitatory" signals used for neuromorphic / SNN training, mapping compute load to power spikes.
 
-Sources: [src/cpu.rs:1-4](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L1-L4), [README.md:1-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L10)
+Sources: [src/cpu.rs:1-4](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L1-L4), [README.md:1-14](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L14)
 
 ## Architecture and Data Flow
 
@@ -41,7 +41,7 @@ flowchart TD
     Buffer --> |2000 samples| Parquet
 ```
 The flow starts with system discovery of appropriate sysfs paths, followed by periodic polling to calculate deltas and unit conversions.
-Sources: [src/cpu.rs:17-48](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L17-L48), [src/main.rs:271-300](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L300)
+Sources: [src/cpu.rs:17-48](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L17-L48), [src/main.rs:313-342](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L313-L342)
 
 ## Implementation Details
 
@@ -55,7 +55,7 @@ The `CpuMonitor` is the primary interface for CPU telemetry. It maintains state 
 | `k10temp_base_path` | `Option<PathBuf>` | Path to the k10temp hwmon directory for AMD CPUs. |
 | `rapl_path` | `Option<PathBuf>` | Path to the specific RAPL `energy_uj` file. |
 
-Sources: [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ### Energy Delta Calculation
 Power is not read as a static value but is derived from the energy counter (`energy_uj`). The system calculates the difference between the current energy reading and the previous reading, divided by the elapsed time.
@@ -64,7 +64,7 @@ Power is not read as a static value but is derived from the energy counter (`ene
 let delta_uj = current_energy - self.last_energy_uj;
 let power_w = (delta_uj as f32 / 1_000_000.0) / elapsed_sec;
 ```
-Sources: [src/cpu.rs:77-80](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L77-L80)
+Sources: [src/cpu.rs:77-80](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L77-L80)
 
 ### Thermal Monitoring
 Temperature monitoring focuses on the `Tctl` (Control Temperature) and specific CCD (Core Complex Die) temperatures for modern CPU architectures.
@@ -75,7 +75,7 @@ Temperature monitoring focuses on the `Tctl` (Control Temperature) and specific 
 | `cpu_ccd1_c` | `temp3_input` | Temperature for first CCD. |
 | `cpu_ccd2_c` | `temp4_input` | Temperature for second CCD. |
 
-Sources: [src/cpu.rs:43-70](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L43-L70)
+Sources: [src/cpu.rs:43-70](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L43-L70)
 
 ## Sysfs Path Discovery
 
@@ -87,11 +87,11 @@ The monitor checks the following paths in order of preference:
 2. `/sys/class/powercap/intel-rapl:0/energy_uj`
 3. `/sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj`
 
-Sources: [src/cpu.rs:107-118](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L107-L118)
+Sources: [src/cpu.rs:107-118](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L107-L118)
 
 ### hwmon Discovery
 For temperatures, the monitor searches `/sys/class/hwmon` for a directory where the `name` file contains the string `k10temp`.
-Sources: [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+Sources: [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 
 ## Metric Integration
 
@@ -116,13 +116,13 @@ sequenceDiagram
         Main->>Data: Construct GpuSample
     end
 ```
-Sources: [src/main.rs:271-294](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L294), [src/cpu.rs:37-41](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L37-L41)
+Sources: [src/main.rs:313-336](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L313-L336), [src/cpu.rs:37-41](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L37-L41)
 
 ## Conclusion
 
 RAPL Energy Metrics provide a high-fidelity view of CPU power dynamics by leveraging the Linux powercap interface. By combining energy delta calculations with multi-die thermal monitoring, the `gaming-telemetry` project captures the necessary "excitatory" signals for neuromorphic model training, ensuring that compute load movements are accurately reflected in the captured data batches.
 
-Sources: [README.md:5-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L5-L15), [src/cpu.rs:1-4](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L1-L4)
+Sources: [README.md:9-19](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L9-L19), [src/cpu.rs:1-4](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L1-L4)
 
 ### Session Labeling System
 
@@ -131,15 +131,15 @@ Sources: [README.md:5-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

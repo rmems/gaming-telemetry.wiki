@@ -8,7 +8,7 @@ Troubleshooting collection issues in the gaming-telemetry project involves diagn
 
 The collector operates by polling hardware at a default interval of 5ms, buffering samples, and asynchronously writing batches to disk. Understanding this pipeline is critical for resolving issues such as missed samples, disk write failures, or incorrect sensor discovery on Linux systems.
 
-Sources: [README.md:3-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L10), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [README.md:3-14](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L14), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Hardware Discovery and Sensor Failures
 
@@ -26,7 +26,7 @@ flowchart TD
     Device_Select -- Not Found --> Exit
 ```
 The diagram shows the initial hardware discovery flow for GPU telemetry.
-Sources: [src/main.rs:207-210](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L207-L210)
+Sources: [src/main.rs:249-252](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L249-L252)
 
 ### CPU Interface (hwmon & RAPL)
 CPU telemetry uses the `k10temp` driver for AMD temperatures and RAPL (Running Average Power Limit) for power consumption. If these paths are not discovered, the collector returns `0.0` for CPU metrics.
@@ -37,7 +37,7 @@ CPU telemetry uses the `k10temp` driver for AMD temperatures and RAPL (Running A
 | **CCD Temps** | `temp3_input` / `temp4_input` | Returns `0.0` if unavailable |
 | **Package Power** | `/sys/class/powercap/*/energy_uj` | Uses time-delta; returns `0.0` if energy counter resets or is missing |
 
-Sources: [src/cpu.rs:37-70](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L37-L70), [src/cpu.rs:96-126](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L96-L126)
+Sources: [src/cpu.rs:37-70](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L37-L70), [src/cpu.rs:96-126](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L96-L126)
 
 ## Environment and Configuration Issues
 
@@ -54,12 +54,12 @@ flowchart TD
     Truncate --> Result[Final Session Label]
 ```
 The flow of session label resolution and sanitization.
-Sources: [src/main.rs:100-117](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L100-L117)
+Sources: [src/main.rs:138-155](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L138-L155)
 
 ### Poll Interval and Backpressure
 The `POLL_INTERVAL_MS` (default: 5ms) determines the frequency. If disk I/O is slower than the collection rate, the system implements backpressure by skipping missed ticks and capping in-flight Parquet writes to 2 batches.
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L265), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:302-307](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L302-L307), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Logging and Data Integrity
 
@@ -76,7 +76,7 @@ pub fn redact_home(text: &str) -> String {
     text.to_string()
 }
 ```
-Sources: [src/privacy.rs:15-21](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L15-L21), [src/main.rs:205-211](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L205-L211)
+Sources: [src/privacy.rs:15-21](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L15-L21), [src/main.rs:247-253](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L247-L253)
 
 ### Parquet Write Failures
 The collector tracks `write_failures`. If a shutdown is triggered (Ctrl+C) and any in-flight writes failed, the process exits with an error status.
@@ -101,7 +101,7 @@ sequenceDiagram
     end
 ```
 The sequence of data flow from collection to disk, including error handling.
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:232-249](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L232-L249)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:274-291](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L274-L291)
 
 ## Troubleshooting Summary
 
@@ -112,7 +112,7 @@ To resolve collection issues, verify that:
 4. Disk space is sufficient for Parquet batches (2000 samples per batch).
 
 
-Sources: [README.md:36-46](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L36-L46), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [README.md:40-50](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L40-L50), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 
 ## Extensibility & Customization
@@ -124,15 +124,15 @@ Sources: [README.md:36-46](https://github.com/rmems/gaming-telemetry/blob/6f0071
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

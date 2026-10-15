@@ -26,7 +26,7 @@ flowchart TD
     Reset --> Start
 ```
 The flow above describes the steady-state collection cycle within the `main` function.
-Sources: [src/main.rs:252-321](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L252-L321), [src/main.rs:136-136](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L70)
+Sources: [src/main.rs:294-363](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L294-L363), [src/main.rs:108](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L108)
 
 ### Asynchronous Persistence
 To prevent disk latency from interfering with high-frequency polling, writing is offloaded to `tokio::task::spawn_blocking`. The system enforces a limit of two concurrent "in-flight" writes to prevent unbounded memory growth if the storage medium is slow.
@@ -48,7 +48,7 @@ sequenceDiagram
     InFlight-->>Main: Results processed
 ```
 This sequence ensures that the collection remains game-agnostic and performs at sub-10ms intervals without jitter.
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:215-231](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L215-L231)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:258-273](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L258-L273)
 
 ## Data Structures and Schema
 
@@ -57,17 +57,17 @@ The system relies on the `GpuSample` struct to aggregate all telemetry points be
 ### GpuSample Field Definitions
 | Field | Type | Description | Source |
 | :--- | :--- | :--- | :--- |
-| `timestamp` | `DateTime<Utc>` | Record time in UTC | [src/main.rs:20](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L20) |
-| `session_label` | `String` | Sanitized ASCII identifier for the game session | [src/main.rs:21](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L21) |
-| `power_usage_mw` | `u32` | GPU Power usage in milliwatts | [src/main.rs:23](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L23) |
-| `temperature_c` | `u32` | GPU temperature in Celsius | [src/main.rs:24](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L24) |
-| `throttle_reasons` | `u64` | Bitmask of GPU thermal/power throttle reasons | [src/main.rs:30](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L30) |
-| `cpu_tctl_c` | `f32` | CPU Tctl temperature via Linux k10temp | [src/main.rs:36](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L36) |
-| `cpu_package_power_w` | `f32` | Calculated CPU package power in Watts | [src/main.rs:39](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L39) |
+| `timestamp` | `DateTime<Utc>` | Record time in UTC | [src/main.rs:20](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L20) |
+| `session_label` | `String` | Sanitized ASCII identifier for the game session | [src/main.rs:21](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L21) |
+| `power_usage_mw` | `u32` | GPU Power usage in milliwatts | [src/main.rs:23](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L23) |
+| `temperature_c` | `u32` | GPU temperature in Celsius | [src/main.rs:24](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L24) |
+| `throttle_reasons` | `u64` | Bitmask of GPU thermal/power throttle reasons | [src/main.rs:30](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L30) |
+| `cpu_tctl_c` | `f32` | CPU Tctl temperature via Linux k10temp | [src/main.rs:36](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L36) |
+| `cpu_package_power_w` | `f32` | Calculated CPU package power in Watts | [src/main.rs:39](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L39) |
 
 ### Parquet Schema Mapping
 When writing to Parquet, the `write_to_parquet` function maps the `GpuSample` fields to columns in a Polars DataFrame. 
-Sources: [src/main.rs:141-173](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L141-L173)
+Sources: [src/main.rs:179-211](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L179-L211)
 
 ## Configuration and Control
 
@@ -80,7 +80,7 @@ The behavior of the Batch Writer is controlled through environment variables and
 | `BUFFER_SIZE` | `2000` | Number of samples before flushing a batch to disk |
 | `MAX_IN_FLIGHT_WRITES` | `2` | Max concurrent Parquet write tasks to prevent memory overflow |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:202-205](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L202-L205), [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:244-247](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L244-L247), [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
 
 ## Error Handling and Privacy
 
@@ -94,15 +94,15 @@ pub fn redact_personal_path(path: &str) -> String {
     redacted
 }
 ```
-Sources: [src/privacy.rs:200-204](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L200-L204), [src/main.rs:197-202](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L197-L202)
+Sources: [src/privacy.rs:200-204](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L200-L204), [src/main.rs:235-244](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L235-L244)
 
 ### Shutdown Logic
 A graceful shutdown procedure is implemented to ensure the final (potentially incomplete) batch is written to disk when a `Ctrl+C` signal is received. It awaits all in-flight writes before exiting.
-Sources: [src/main.rs:233-242](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L233-L242)
+Sources: [src/main.rs:275-284](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L275-L284)
 
 ## Summary
 The Parquet Batch Writer provides a robust mechanism for high-frequency telemetry capture. By combining Polars for efficient data serialization, Tokio for non-blocking I/O, and specialized Linux hardware monitoring, it creates a high-fidelity dataset suitable for training neuromorphic models while maintaining system stability during intense gaming workloads.
-Sources: [README.md:5-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L5-L15), [Cargo.toml:10-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml#L10-L15)
+Sources: [README.md:9-19](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L9-L19), [Cargo.toml:10-15](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml#L10-L15)
 
 ### Parquet Output Schema
 
@@ -111,15 +111,15 @@ Sources: [README.md:5-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

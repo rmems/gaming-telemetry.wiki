@@ -6,11 +6,11 @@
 
 The Neuromorphic Spiking Neural Network (SNN) Training Use Case focuses on capturing high-frequency hardware telemetry to provide training data for models that simulate an artificial "nervous system." By monitoring GPU and CPU signals, the system records how compute loads affect hardware state, mapping these signals to excitatory and inhibitory inputs for SNNs. This allows models to learn the relationship between game-agnostic workloads and hardware responses like power spikes, thermal throttling, and PCIe throughput.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 The system is optimized for high-performance workstations (e.g., RTX 5080) and operates by polling NVIDIA NVML and Linux CPU sensors at millisecond intervals. Data is processed into Parquet batches, which can then be exported to a canonical CSV format for replay in neuromorphic training environments like `corinth-canal`.
 
-Sources: [README.md:3-15](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L3-L15), [README.md:73-81](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L73-L81)
+Sources: [README.md:3-19](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L3-L19), [README.md:77-85](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L77-L85)
 
 ## System Architecture and Data Flow
 
@@ -22,7 +22,7 @@ Telemetry is gathered from two primary sources:
 1.  **NVIDIA NVML**: Provides detailed GPU metrics including power, temperature, clocks, and PCIe throughput.
 2.  **Linux Sysfs**: The `CpuMonitor` module discovers paths in `/sys/class/hwmon` (for k10temp) and `/sys/class/powercap` (for RAPL) to track CPU thermal and energy data.
 
-Sources: [src/main.rs:252-290](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L252-L290), [src/cpu.rs:65-103](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L65-L103)
+Sources: [src/main.rs:294-332](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L294-L332), [src/cpu.rs:65-103](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L65-L103)
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
     WRITER --> DISK[(.parquet files)]
 ```
 The diagram shows the flow of telemetry from hardware-specific interfaces through the collector's polling loop into persistent storage.
-Sources: [src/main.rs:252-300](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L252-L300), [src/cpu.rs:10-50](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L10-L50)
+Sources: [src/main.rs:294-342](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L294-L342), [src/cpu.rs:10-50](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L10-L50)
 
 ### Signal Mapping for SNNs
 
@@ -58,7 +58,7 @@ The captured metrics are categorized based on their role in a neuromorphic model
 | **Inhibitory** | Thermal/Power Throttling bitmasks | Signals constraints or suppression of activity. |
 | **State / Momentum** | Fan Speed, Clock Speeds, VRAM Usage | Provides baseline context for the system's current state. |
 
-Sources: [README.md:7-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L7-L12), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [README.md:11-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L11-L16), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Component Logic
 
@@ -82,7 +82,7 @@ fn read_power_delta(&mut self) -> f32 {
     power_w.max(0.0)
 }
 ```
-Sources: [src/cpu.rs:56-72](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L56-L72), [src/cpu.rs:105-120](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L105-L120)
+Sources: [src/cpu.rs:56-72](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L56-L72), [src/cpu.rs:105-120](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L105-L120)
 
 ### Batch Processing and Concurrency
 To prevent slow disk I/O from blocking the high-frequency (5ms) polling loop, the system uses an asynchronous batch writing strategy. When the `BUFFER_SIZE` (default 2000) is reached, the buffer is moved to a background task for Parquet serialization.
@@ -90,7 +90,7 @@ To prevent slow disk I/O from blocking the high-frequency (5ms) polling loop, th
 *   **MAX_IN_FLIGHT_WRITES**: Limits concurrent writes (default 2) to provide backpressure.
 *   **MissedTickBehavior::Skip**: Ensures the loop doesn't try to "catch up" if a disk write causes a temporary delay.
 
-Sources: [src/main.rs:158-160](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L158-L160), [src/main.rs:202-205](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L202-L205), [src/main.rs:303-315](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L303-L315)
+Sources: [src/main.rs:196-198](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L196-L198), [src/main.rs:244-247](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L244-L247), [src/main.rs:345-357](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L345-L357)
 
 ```mermaid
 sequenceDiagram
@@ -111,7 +111,7 @@ sequenceDiagram
     end
 ```
 The sequence illustrates the decoupled relationship between the synchronous polling and asynchronous disk writing.
-Sources: [src/main.rs:293-315](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L293-L315)
+Sources: [src/main.rs:335-357](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L335-L357)
 
 ## Configuration and Session Management
 
@@ -123,17 +123,17 @@ Sessions are identified by a `SESSION_LABEL`, which is sanitized to ensure it re
 | `POLL_INTERVAL_MS` | Frequency of hardware polling in milliseconds. | `5` |
 
 
-Sources: [README.md:38-51](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L38-L51), [src/main.rs:105-132](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L105-L132), [src/main.rs:241-245](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L241-L245)
+Sources: [README.md:42-55](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L42-L55), [src/main.rs:143-170](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L143-L170), [src/main.rs:283-287](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L283-L287)
 
 ### Privacy and Path Redaction
 Since telemetry might be collected on developer machines, the `privacy` module redacts absolute home paths in error logs to prevent leaking personal information.
 
-Sources: [src/privacy.rs:5-24](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L5-L24)
+Sources: [src/privacy.rs:5-24](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L5-L24)
 
 ## Summary
 The Neuromorphic SNN Training Use Case provides a robust infrastructure for high-fidelity hardware telemetry collection. By utilizing a non-blocking architecture, precise CPU/GPU signal mapping, and structured Parquet output, it enables the creation of datasets specifically tailored for training spiking neural networks on real-world compute patterns.
 
-Sources: [README.md:1-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L25), [src/main.rs:317-340](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L317-L340)
+Sources: [README.md:1-29](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L29), [src/main.rs:359-382](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L359-L382)
 
 ### Training Mixes & Grouping
 
@@ -142,15 +142,15 @@ Sources: [README.md:1-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md)
-- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
-- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs)
-- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs)
-- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+- [README.md](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md)
+- [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
+- [src/cpu.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs)
+- [src/privacy.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs)
+- [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 </details>
 
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*

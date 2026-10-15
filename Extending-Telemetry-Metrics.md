@@ -6,7 +6,7 @@ Extending telemetry metrics in the `gaming-telemetry` project involves modifying
 
 The architecture relies on the NVIDIA Management Library (NVML) for GPU metrics and Linux-specific interfaces (`hwmon` and `powercap`) for CPU metrics. Extending this system requires updating the central sampling data structures, enhancing the hardware-specific monitors, and ensuring the serialization layer (Parquet/Polars) reflects the new data points.
 
-Sources: [README.md:1-12](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/README.md#L1-L12), [src/main.rs:1-10](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L1-L10)
+Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16), [src/main.rs:1-10](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L1-L10)
 
 ## Core Data Architecture
 
@@ -37,7 +37,7 @@ flowchart TD
 
     Polling -- "interval_ms (default: 5)" --> Polling
 ```
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:252-270](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L252-L270), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:294-312](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L294-L312), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Hardware Monitoring Modules
 
@@ -52,7 +52,7 @@ The GPU metrics are gathered using the `nvml-wrapper` crate. To add new GPU metr
 | Memory | `device.memory_info()` |
 | Utilization | `device.encoder_utilization()`, `device.decoder_utilization()` |
 
-Sources: [src/main.rs:271-290](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L290), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/Cargo.toml)
+Sources: [src/main.rs:313-332](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L313-L332), [Cargo.toml](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/Cargo.toml)
 
 ### CPU Telemetry (CpuMonitor)
 The `CpuMonitor` struct in `src/cpu.rs` handles Linux-specific hardware monitoring. It discovers paths for `k10temp` (for AMD Ryzen temperatures) and `powercap` (for RAPL energy counters).
@@ -73,7 +73,7 @@ classDiagram
 ```
 The `poll()` method returns a tuple of `(tctl_c, power_w)`. Power is calculated as a time-delta of energy in microjoules (`uj`) over elapsed seconds.
 
-Sources: [src/cpu.rs:11-23](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L11-L23), [src/cpu.rs:43-51](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L43-L51), [src/cpu.rs:81-100](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L81-L100)
+Sources: [src/cpu.rs:11-23](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L11-L23), [src/cpu.rs:43-51](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L43-L51), [src/cpu.rs:81-100](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L81-L100)
 
 ## Implementation Steps for New Metrics
 
@@ -90,7 +90,7 @@ struct GpuSample {
     new_metric_field: u32, // Example extension
 }
 ```
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ### 2. Update Polling Logic
 Capture the data within the `loop` in `main()`. For CPU metrics, this may involve adding a new method to `CpuMonitor`.
@@ -101,7 +101,7 @@ let new_metric = device.some_nvml_method().unwrap_or(0);
 // OR
 let new_metric = cpu_monitor.read_new_sensor();
 ```
-Sources: [src/main.rs:271-298](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L271-L298), [src/cpu.rs:54-68](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/cpu.rs#L54-L68)
+Sources: [src/main.rs:313-340](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L313-L340), [src/cpu.rs:54-68](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/cpu.rs#L54-L68)
 
 ### 3. Update Parquet Serialization
 The `write_to_parquet` function must be updated to include the new column in the Polars `DataFrame`.
@@ -119,7 +119,7 @@ fn write_to_parquet(samples: Vec<GpuSample>, batch_id: u32, output_dir: &Path) -
     )?;
 }
 ```
-Sources: [src/main.rs:155-201](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L155-L201)
+Sources: [src/main.rs:193-238](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L193-L238)
 
 ## System Constraints and Constants
 
@@ -131,12 +131,12 @@ When extending metrics, developers must respect the following system parameters 
 | `MAX_IN_FLIGHT_WRITES` | 2 | Maximum concurrent Parquet write tasks to prevent I/O backpressure. |
 | `POLL_INTERVAL_MS` | 5 (default) | The frequency of the collection loop, configurable via environment variable. |
 
-Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs), [src/main.rs:260-265](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs#L260-L265)
+Sources: [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs), [src/main.rs:302-307](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs#L302-L307)
 
 ## Privacy and Safety
 Any new metrics that involve file paths or system identifiers must be processed through the `privacy` module. The `redact_personal_path` function ensures that user-specific information (like `$HOME` paths) is redacted from logs and metadata.
 
-Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/privacy.rs#L8-L25), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/6f0071b26569de91a72039c7a7466865b40a2217/src/main.rs)
+Sources: [src/privacy.rs:8-25](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/privacy.rs#L8-L25), [src/main.rs](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/src/main.rs)
 
 ## Summary
 Extending the telemetry suite requires a coordinated update across the hardware discovery logic in `src/cpu.rs` or the NVML calls in `src/main.rs`, followed by schema updates in the `GpuSample` struct and the `write_to_parquet` serialization function. The use of asynchronous tasks and Polars DataFrames ensures that adding high-frequency metrics does not block the primary collection loop.
@@ -145,4 +145,4 @@ Extending the telemetry suite requires a coordinated update across the hardware 
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `6f0071b` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*
