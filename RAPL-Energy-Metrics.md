@@ -17,8 +17,8 @@ The following diagram illustrates how raw energy counters and temperature readin
 ```mermaid
 flowchart TD
     subgraph Hardware_Interface [Linux Sysfs Interface]
-        RAPL[/sys/class/powercap/.../energy_uj]
-        HWMON[/sys/class/hwmon/hwmonX/tempX_input]
+        RAPL["/sys/class/powercap/.../energy_uj"]
+        HWMON["/sys/class/hwmon/hwmonX/tempX_input"]
     end
 
     subgraph Monitor_Logic [CpuMonitor]

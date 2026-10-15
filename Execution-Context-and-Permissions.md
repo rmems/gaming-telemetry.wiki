@@ -27,8 +27,8 @@ flowchart TD
     CheckName -- Yes --> StorePath[Set k10temp_base_path]
     CheckName -- No --> Discovery
     StorePath --> RAPL[Discover RAPL Path]
-    RAPL --> Path1[/sys/class/powercap/amd-energy:0/energy_uj]
-    RAPL --> Path2[/sys/class/powercap/intel-rapl:0/energy_uj]
+    RAPL --> Path1["/sys/class/powercap/amd-energy:0/energy_uj"]
+    RAPL --> Path2["/sys/class/powercap/intel-rapl:0/energy_uj"]
     StorePath --> InitEnergy[Read Initial Energy]
 ```
 The diagram shows the sequence of filesystem discovery required for CPU telemetry.

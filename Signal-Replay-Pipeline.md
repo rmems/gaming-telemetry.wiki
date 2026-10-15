@@ -83,16 +83,16 @@ To prevent I/O blocking high-frequency collection, the pipeline implements a buf
 
 ```mermaid
 sequenceDiagram
-    participant Loop as Main Polling Loop
+    participant PollLoop as Main Polling Loop
     participant Buf as Buffer (Vec)
     participant Disk as Parquet Writer (Blocking)
 
     loop Every 5ms
-        Loop->>Buf: Push GpuSample
+        PollLoop->>Buf: Push GpuSample
         alt Buffer Full (2000 samples)
-            Loop->>Buf: Swap Buffer
-            Loop->>Disk: spawn_blocking(write_to_parquet)
-            Note over Loop, Disk: Max 2 in-flight writes
+            PollLoop->>Buf: Swap Buffer
+            PollLoop->>Disk: spawn_blocking(write_to_parquet)
+            Note over PollLoop, Disk: Max 2 in-flight writes
         end
     end
 ```

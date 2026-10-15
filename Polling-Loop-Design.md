@@ -57,21 +57,21 @@ To prevent memory exhaustion if the disk is slow, the loop implements a backpres
 
 ```mermaid
 sequenceDiagram
-    participant Loop as Main Polling Loop
+    participant PollLoop as Main Polling Loop
     participant Buffer as Memory Buffer
     participant JS as JoinSet (In-Flight)
     participant Disk as Parquet Writer
 
-    Loop->>Buffer: Push Sample
-    Note over Loop, Buffer: Buffer size reaches 2000
-    Loop->>JS: Check active writes
+    PollLoop->>Buffer: Push Sample
+    Note over PollLoop, Buffer: Buffer size reaches 2000
+    PollLoop->>JS: Check active writes
     alt writes < 2
-        Loop->>JS: Spawn Write Task
+        PollLoop->>JS: Spawn Write Task
         JS->>Disk: write_to_parquet()
     else writes >= 2
-        Loop->>JS: reclaim_in_flight() (AWAIT)
-        JS-->>Loop: Task Complete
-        Loop->>JS: Spawn Write Task
+        PollLoop->>JS: reclaim_in_flight() (AWAIT)
+        JS-->>PollLoop: Task Complete
+        PollLoop->>JS: Spawn Write Task
     end
 ```
 *Sequence of events during a buffer flush showing the backpressure check against in-flight writes.*

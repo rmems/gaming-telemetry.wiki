@@ -61,17 +61,17 @@ Every tick of the polling interval triggers a comprehensive hardware scan across
 
 ```mermaid
 sequenceDiagram
-    participant Loop as Collection Loop
+    participant PollLoop as Collection Loop
     participant NVML as NVIDIA NVML
     participant CPU as CpuMonitor (hwmon/RAPL)
     participant Buf as Data Buffer
 
-    Loop->>Loop: Wait for Interval Tick
-    Loop->>NVML: Request GPU Power, Clocks, Temps
-    NVML-->>Loop: GPU Data
-    Loop->>CPU: poll() for Tctl & Power
-    CPU-->>Loop: CPU Data
-    Loop->>Buf: Push GpuSample
+    PollLoop->>PollLoop: Wait for Interval Tick
+    PollLoop->>NVML: Request GPU Power, Clocks, Temps
+    NVML-->>PollLoop: GPU Data
+    PollLoop->>CPU: poll() for Tctl & Power
+    CPU-->>PollLoop: CPU Data
+    PollLoop->>Buf: Push GpuSample
     Note over Buf: If samples == 2000, trigger Write
 ```
 This sequence illustrates the interactions between the main collection loop and the hardware monitoring modules at every interval tick.
