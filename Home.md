@@ -9,7 +9,7 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `d4ec48e` |
+| **Original overview revision** | `d4ec48e` |
 | **Repo** | https://github.com/rmems/gaming-telemetry |
 | **Live wiki** | https://github.com/rmems/gaming-telemetry/wiki |
 | **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/gaming-telemetry |
@@ -89,9 +89,14 @@ High-frequency GPU/CPU telemetry for neuromorphic / SNN training (optimized for 
 - Local dump: `rmems-gaming-telemetry-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
 
-
 ---
 
 *Last updated: 2026-09-16*
-*Refreshed by: Wiki Keeper (Grok Bot) — repo state verified against main @ d4ec48e (2026-10-15)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/gaming-telemetry) · local export `rmems-gaming-telemetry-wiki-v1.md` · package tip `d4ec48e` (main @ 0.1.0)*
+
+## Refresh references
+
+- Wiki updates by Codex (OpenAI).
+- [Source revision checked](https://github.com/rmems/gaming-telemetry/tree/2df6620b646c0a586e91b4e22045452d2450d4a3).
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/gaming-telemetry?branch=main).
+- [Windows capture bundle](Windows-Capture-Bundle).

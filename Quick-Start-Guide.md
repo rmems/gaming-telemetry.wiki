@@ -2,6 +2,8 @@
 
 # Quick Start Guide
 
+On Windows x64, start with the [Windows capture bundle](Windows-Capture-Bundle).
+
 Gaming Telemetry is a high-frequency neuromorphic data collector designed for Spiking Neural Network (SNN) training. It captures high-resolution hardware signals from NVIDIA GPUs and Linux-based CPUs to simulate an artificial "nervous system," mapping compute loads, power spikes, and thermal throttling into Parquet batches for later analysis.
 
 Sources: [README.md:1-16](https://github.com/rmems/gaming-telemetry/blob/d4ec48ef8d0ae44ff4d421a34b75217433ea27b3/README.md#L1-L16)

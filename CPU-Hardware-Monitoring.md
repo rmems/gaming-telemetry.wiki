@@ -1,5 +1,7 @@
 <!-- Cubic wiki source=rmems/gaming-telemetry export=rmems-gaming-telemetry-wiki-v1.md page=p-intro+siblings mirrored_by=Grok Build: Grok 4.5 (high) -->
 
+On Windows, the [capture bundle](Windows-Capture-Bundle) ships the LibreHardwareMonitor sidecar. Install PawnIO once and run elevated for sensor readings.
+
 # CPU Hardware Monitoring
 
 ## Introduction

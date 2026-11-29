@@ -42,3 +42,4 @@
 *Grok Build: Grok 4.5 (high)*
 *tip `d4ec48e`*
 *export `rmems-gaming-telemetry-wiki-v1.md`*
+- [Windows capture bundle](Windows-Capture-Bundle)
