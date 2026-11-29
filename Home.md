@@ -1,6 +1,8 @@
 # gaming-telemetry
 
-![gaming-telemetry banner](images/banner.jpg)
+![A simplified desktop workstation, angular game controller silhouette, and adjacent CPU and GPU sensor traces](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/gaming-telemetry?branch=main)
 
